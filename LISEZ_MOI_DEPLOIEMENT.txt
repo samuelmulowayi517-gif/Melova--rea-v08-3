@@ -1,0 +1,22 @@
+MELOVA REA V08 INTEGRAL — DÉPLOIEMENT
+
+1. Décompresser ce ZIP.
+2. Déployer tous les fichiers à la racine d’un projet Cloudflare Pages via Git (nécessaire pour les Functions).
+3. Ajouter REA_PROVIDER_URL et REA_PROVIDER_API_KEY dans Settings > Variables and Secrets.
+4. Redéployer. Vérifier /health.
+5. Tester d’abord une route IA individuelle, puis la chaîne complète.
+
+Attention : le paquet réunit l’application et les connecteurs. Il ne contient pas les modèles IA, leurs crédits, leurs clés, ni un serveur de génération. Sans fournisseur REA compatible, les appels IA répondent explicitement 503. Voir README_V08_INTEGRAL_CLOUDFLARE.txt.
+
+V08.1 : le bouton « Ecrire un scénario » ouvre l’éditeur intégré. L’importation reste disponible séparément. Le brouillon peut être enregistré localement sur le même appareil.
+
+
+MISE A JOUR V08.2 : accès direct et très visible « Écrire un scénario » placé avant l'atelier REA. Le bouton ouvre l'éditeur et fait défiler la page vers celui-ci. Redéployer l'intégralité du ZIP V08.2 en remplaçant les anciens fichiers.
+
+
+MISE A JOUR V08.3 — MODE TEST FONCTIONNEL
+- Les étapes de préproduction fonctionnent localement sans fournisseur : analyse, personnages, décors, storyboard, prompts vidéo, dialogues, repères lip-sync, sous-titres SRT, plan de montage et contrôle de préparation.
+- Les boutons individuels personnages/scènes/voix/assemblage sont activés et redirigés vers les sorties de test locales.
+- « Lancer la chaîne complète » exécute toutes les étapes et prépare les fichiers de test.
+- Les commandes Vidéo/Voix/Lip-sync produisent des documents de préparation, pas des médias IA. Les médias réels nécessitent un fournisseur.
+- Déployer l'intégralité du dossier à la racine Cloudflare Pages. Le montage WebM existant utilise les médias locaux importés.
