@@ -20,3 +20,14 @@ MISE A JOUR V08.3 — MODE TEST FONCTIONNEL
 - « Lancer la chaîne complète » exécute toutes les étapes et prépare les fichiers de test.
 - Les commandes Vidéo/Voix/Lip-sync produisent des documents de préparation, pas des médias IA. Les médias réels nécessitent un fournisseur.
 - Déployer l'intégralité du dossier à la racine Cloudflare Pages. Le montage WebM existant utilise les médias locaux importés.
+
+
+FUSION V953 — STUDIO PRO / FAL.AI
+- L'interface Studio Pro conserve la structure V08.3 et intègre la séparation multi-pistes V953.
+- Nouvelle fonction Cloudflare Pages : functions/api/audio/separate.js
+- Route : POST /api/audio/separate (multipart/form-data, champ "file").
+- Ajouter le secret FAL_KEY dans Pages > Settings > Variables and Secrets, en Production et Preview si les deux environnements sont utilisés.
+- Limite provisoire : 8 Mo. Le navigateur affiche les pistes retournées par Demucs : vocals, drums, bass, other, guitar, piano.
+- Ne pas ajouter FAL_KEY dans index.html, GitHub en clair, ni dans une variable publique.
+- Déployer tous les fichiers à la racine du projet Pages. Ne pas remplacer le projet existant avant sauvegarde.
+- Tester d'abord en Preview avec un fichier audio court. Cette archive n'a pas été déployée et aucun appel distant à fal.ai n'a été exécuté ici.
