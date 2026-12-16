@@ -1,0 +1,16 @@
+RAPPORT DE CONTRÔLE — MELOVA V17
+
+Archive source : MELOVA_ECOSYSTEME_INTEGRE_V16_PROGRESSION_8.zip
+Archive cible : MELOVA_ECOSYSTEME_INTEGRE_V17_CONSOLIDATION_VALIDATION.zip
+
+Résultats observés :
+- _worker.js : syntaxe JavaScript valide avec Node.js.
+- index.html : 29 blocs script inline contrôlés individuellement, sans erreur de syntaxe.
+- index.html : 709 identifiants HTML, aucun doublon.
+- Fichiers de déploiement : index.html, _worker.js, _headers, schema.sql présents.
+- Tables D1 : ecoute_records, ecoute_audit, services_requests.
+
+Périmètre :
+Il s'agit de contrôles statiques du contenu de l'archive. Aucun accès à l'environnement
+Cloudflare du propriétaire, à sa base D1, à ses secrets, ni à son téléphone n'a été effectué.
+Aucune affirmation de recette de production n'est donc émise.

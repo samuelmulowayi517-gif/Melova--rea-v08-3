@@ -1,0 +1,28 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V11
+PAQUET CLOUDFLARE PAGES — DÉPLOIEMENT DIRECT
+
+AMÉLIORATIONS V11
+- Conservation de l'application V10 et des moteurs locaux existants, dont MELOVA VITESSE.
+- Bus ENGINE HUB versionné V11 avec ponts depuis les événements de projet et de chargement de piste.
+- Publication des changements du curseur Vitesse dans le bus sans remplacer son moteur audio.
+- Formulaire MELOVA SERVICES raccordé à POST /api/services/requests.
+- Enregistrement des demandes commerciales dans D1 avec référence unique.
+- Suivi public par référence via GET /api/services/track?reference=MS-… ; lecture administrative via GET /api/admin/services/requests (Bearer MELOVA_ADMIN_TOKEN).
+- Diagnostic distinguant réception commerciale, base D1 et connecteurs externes non configurés.
+
+DÉPLOIEMENT
+1. Dans Cloudflare D1, exécuter le fichier schema.sql (il inclut les tables ÉCOUTE et SERVICES).
+2. Téléverser TOUS les fichiers et dossiers de ce ZIP en mode Pages Direct Upload.
+3. Garder index.html, _worker.js, _headers et schema.sql à la racine ; garder migrations/.
+4. Dans les paramètres Pages Functions, lier la base D1 avec le nom MELOVA_DB.
+5. Définir le secret MELOVA_ADMIN_TOKEN (jeton privé aléatoire, au moins 32 octets).
+6. Redéployer puis vérifier /api/engines/status et /api/health.
+7. Tester le formulaire MELOVA SERVICES : il doit retourner une référence MS-…
+
+LIMITES IMPORTANTES
+- Le ZIP ne peut pas créer la base D1 ni configurer les bindings/secrets Cloudflare.
+- La réception et le stockage des demandes SERVICES sont raccordés ; devis, commandes, paiements, facturation et notifications restent à développer/configurer.
+- MELOVA ÉCOUTE nécessite toujours D1 et son formulaire reste indépendant du workflow commercial.
+- IA de séparation/restauration, génération vidéo, SMS/GSM, sauvegarde cloud et livraison DIGITAL ne sont pas déclarés opérationnels.
+- La Vitesse d'origine est conservée et déverrouillée (suppression de l'attribut inert qui bloquait les commandes) ; les événements du curseur sont publiés au bus, sans prétendre que toutes les fonctions audio sont validées.
+- Le diagnostic reconnaît explicitement le moteur Vitesse d'origine et l'API SERVICES du Worker ; l'état D1 reste vérifié à l'exécution.

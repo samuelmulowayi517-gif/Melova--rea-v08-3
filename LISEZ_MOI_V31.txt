@@ -1,0 +1,15 @@
+MELOVA V31 — LIRE AVANT DÉPLOIEMENT
+
+V31 conserve la base V30 et ajoute le verrouillage optimiste du registre commercial MELOVA SERVICES.
+
+1. Base déjà en production depuis V30 : appliquer une seule fois
+   migrations/0005_services_optimistic_concurrency.sql.
+2. Base entièrement neuve : exécuter schema.sql ; ne pas appliquer 0005 ensuite.
+3. Téléverser index.html, _worker.js et _headers dans Cloudflare Pages.
+4. Conserver le binding MELOVA_DB et les secrets MELOVA_ADMIN_TOKEN et MELOVA_RATE_LIMIT_SECRET.
+5. Vérifier /api/version, /api/health et /api/engines/status après déploiement.
+6. Faire un test réel avec deux sessions administrateur : charger le même dossier dans les deux,
+   enregistrer un changement depuis la première, puis tenter l'ancien changement depuis la seconde.
+   La seconde opération doit recevoir HTTP 409 et demander de recharger le registre.
+
+Ne pas annoncer le déploiement ou la D1 réelle comme validés avant ces vérifications.

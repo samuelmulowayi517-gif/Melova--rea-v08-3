@@ -1,0 +1,33 @@
+RAPPORT DE CONSOLIDATION — MELOVA V27
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V26_CONSOLIDATION_VALIDATION.zip.
+
+OBJECTIF
+Poursuivre la consolidation V26 sans retirer les modules métiers, ni modifier le schéma D1.
+
+MODIFICATIONS
+- Marqueurs de version de l’interface, de l’orchestrateur et du Worker actualisés en V27.
+- GET /api/version et /api/engines/status identifient V27.
+- Extension du script de validation aux contrôles d’origine, Content-Type, consentement,
+  dates, validations des demandes, authentification et parcours SERVICES simulé.
+- Documentation V27 alignée sur les limites réelles de la livraison.
+
+CONSERVATION
+- Interface et modules métiers conservés depuis V26.
+- Routes SERVICES et ÉCOUTE conservées.
+- schema.sql et migrations 0001 à 0004 inchangés.
+- Aucun secret ni identifiant fournisseur ajouté.
+
+VALIDATION LOCALE
+Exécuter : node tests/validate.mjs
+Le script valide la syntaxe des scripts, l’unicité des IDs HTML, le Worker, les marqueurs V27,
+les routes/méthodes, les en-têtes, OPTIONS, erreurs, limites de corps, contrôles des formulaires
+et un cycle de dépôt/suivi SERVICES au moyen d’un adaptateur D1 simulé.
+
+NON RÉALISÉ
+- Aucun accès au compte Cloudflare, aux secrets ou à la base D1 de production.
+- Aucun déploiement distant ni test de charge.
+- Aucun test matériel Android/ordinateur.
+- Aucun raccordement fournisseur IA/audio/vidéo/paiement/SMS/cloud.
+- Les tests locaux ne certifient pas la production.

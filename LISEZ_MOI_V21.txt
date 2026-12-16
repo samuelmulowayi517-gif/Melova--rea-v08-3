@@ -1,0 +1,44 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V21
+CONSOLIDATION ET SÉCURISATION DES SOUMISSIONS PUBLIQUES
+PAQUET CLOUDFLARE PAGES — DIRECT UPLOAD
+
+BASE DE LIVRAISON
+Cette version conserve l'interface et les modules V20. Elle ajoute une protection
+anti-abus persistante fondée sur D1, sans stocker les adresses IP en clair.
+
+MODIFICATIONS V21
+1. Protection des POST publics /api/services/requests et /api/events : vérification
+   de l'origine lorsqu'elle est présente, refus des requêtes Sec-Fetch-Site cross-site
+   et exigence du Content-Type application/json.
+2. Limitation atomique par empreinte SHA-256 de l'adresse IP : 6 dépôts/minute pour
+   MELOVA SERVICES et 8 dépôts/minute pour MELOVA ÉCOUTE. Réponse HTTP 429 et Retry-After
+   lorsque le quota est dépassé.
+3. Le compteur est stocké dans D1 (public_rate_limits). Si la protection D1 est absente
+   ou indisponible, les dépôts publics sont suspendus avec HTTP 503 plutôt que laissés
+   sans protection.
+4. Le diagnostic /api/health et /api/engines/status vérifie désormais la cinquième table.
+5. Validation renforcée de l'adresse e-mail dans les dossiers MELOVA ÉCOUTE.
+
+DÉPLOIEMENT CLOUDFLARE PAGES
+1. Conserver le binding D1 nommé exactement MELOVA_DB.
+2. Conserver le secret MELOVA_ADMIN_TOKEN dans les secrets Cloudflare (32 caractères
+   minimum). Ne jamais l'inscrire dans les fichiers du site ou dans cette archive.
+3. Mettre à jour la base D1 EXISTANTE en exécutant une seule fois :
+   migrations/0003_public_rate_limits.sql
+   Ne pas rejouer les migrations 0001/0002 si elles ont déjà été appliquées.
+4. Pour une base entièrement neuve, exécuter schema.sql une seule fois (il comprend
+   désormais la table public_rate_limits).
+5. Téléverser index.html, _worker.js, _headers et schema.sql à la racine du projet Pages.
+6. Redéployer, puis vérifier /api/health et /api/engines/status : les cinq tables
+   doivent être déclarées prêtes.
+7. Tester une demande MELOVA SERVICES et une demande MELOVA ÉCOUTE, puis effectuer
+   plusieurs dépôts rapprochés pour vérifier le code HTTP 429.
+
+LIMITES ET PRÉCAUTIONS
+- Cette protection réduit les abus simples, mais ne remplace pas WAF, Turnstile,
+  surveillance et règles Cloudflare adaptées à la production.
+- Les moteurs IA audio, vidéo, paiements, SMS/GSM, sauvegarde cloud et backend MELOVA RÉA
+  restent à connecter avec leurs services et identifiants réels.
+- Les tests locaux ne prouvent pas le déploiement réel, la configuration D1, ni les essais
+  sur Android et ordinateur.
+- Le secret administrateur reste exclusivement dans les variables/secrets Cloudflare.

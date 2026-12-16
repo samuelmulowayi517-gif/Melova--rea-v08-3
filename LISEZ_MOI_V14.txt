@@ -1,0 +1,46 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V14 — CONSOLIDATION CONTRÔLÉE
+PAQUET CLOUDFLARE PAGES — DÉPLOIEMENT DIRECT
+
+BASE DE TRAVAIL
+V13 — PROGRESSION 4 CORRIGÉE, fourni par l’utilisateur.
+
+TRAVAUX V14 EFFECTUÉS
+- Harmonisation des libellés principaux et des identifiants de service vers V14.
+- Correction de l’ancienne déclaration V12 dans MELOVA ENGINE HUB : version V14.
+- Mise à jour des textes SERVICES et ÉCOUTE pour décrire les routes réellement présentes.
+- Diagnostic /api/engines/status enrichi : contrôle séparé des tables D1 ecoute_records, ecoute_audit et services_requests.
+- Diagnostic /api/health renforcé : vérifie la présence et l’accès aux trois tables requises, et signale une configuration D1 incomplète.
+- Conservation du moteur Vitesse d’origine, du Micro-Repair existant, du bus événementiel local et des modes de repli locaux.
+- Ajout de deux en-têtes de protection complémentaires dans _headers.
+- Aucune fausse activation annoncée pour la séparation IA, la génération instrumentale/vidéo, SMS/GSM, paiement, sauvegarde cloud ou pipeline design/digital.
+- Aucun changement destructif au schéma D1 : schema.sql reste compatible avec la base V13.
+
+CONTRÔLES STATIQUES EFFECTUÉS
+- Worker Cloudflare vérifié avec node --check.
+- 29 blocs JavaScript intégrés vérifiés individuellement avec node --check.
+- Aucun identifiant HTML dupliqué détecté.
+- Vérification des routes API et des noms de tables D1.
+- Archive ZIP relue après création.
+
+CE QUE CES CONTRÔLES NE PROUVENT PAS
+- Ils ne prouvent pas que D1 est lié au projet Cloudflare ni que schema.sql a été exécuté.
+- Ils ne prouvent pas que MELOVA_ADMIN_TOKEN est configuré.
+- Ils ne valident pas les appels API réels sur le domaine déployé ni les tests sur un téléphone physique.
+- Les routes /api/rea/* appelées par certaines interfaces ne sont pas implémentées dans ce Worker. Elles nécessitent un backend RÉA distinct.
+- Les moteurs externes IA, séparation audio, génération instrumentale/vidéo, SMS/GSM, paiement et sauvegarde cloud restent à raccorder.
+
+DÉPLOIEMENT CLOUDFLARE PAGES
+1. Dans la base Cloudflare D1 associée au projet, exécuter schema.sql si les tables ne sont pas déjà présentes.
+2. Téléverser le contenu complet de l’archive en Direct Upload (pas le ZIP imbriqué dans un dossier).
+3. Garder index.html, _worker.js, _headers et schema.sql à la racine du déploiement.
+4. Associer la base D1 au binding exact MELOVA_DB.
+5. Définir MELOVA_ADMIN_TOKEN comme secret Cloudflare (valeur aléatoire privée d’au moins 32 octets). Ne jamais l’inscrire dans index.html ou dans un fichier public.
+6. Redéployer.
+7. Ouvrir /api/engines/status : contrôler database, schema et integrations.
+8. Ouvrir /api/health : attendre ok=true et schemaReady=true.
+9. Tester une demande SERVICES, récupérer sa référence MS-… puis la rechercher via /api/services/track.
+10. Tester ÉCOUTE avec une demande non sensible, puis vérifier le suivi et l’administration avec le jeton privé.
+11. Tester Vitesse et export WAV avec un fichier audio de test dans Chrome Android et sur ordinateur.
+
+IMPORTANT
+V14 est une consolidation du paquet fourni, pas une certification de fonctionnement en production. La validation finale nécessite les tests sur le déploiement Cloudflare avec D1 et le secret administrateur réellement configurés.

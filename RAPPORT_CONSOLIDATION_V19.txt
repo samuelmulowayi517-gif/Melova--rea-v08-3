@@ -1,0 +1,44 @@
+RAPPORT DE CONSOLIDATION — MELOVA V19
+Base : MELOVA_ECOSYSTEME_INTEGRE_V18_PROGRESSion11_CORRIGE.zip
+
+OBJECTIF
+Consolider la fiabilité des diagnostics et la cohérence des opérations administratives
+sans retirer les modules et fonctionnalités de la V18.
+
+MODIFICATIONS V19
+1. Diagnostic de santé D1 détaillé :
+   - /api/health vérifie séparément les quatre tables attendues ;
+   - la réponse expose schema, missingTables, database et schemaReady ;
+   - une table absente produit un statut HTTP 503 et son nom est communiqué.
+2. Diagnostic ENGINE HUB :
+   - /api/engines/status expose également missingTables ;
+   - l'identifiant de service API passe à MELOVA_ENGINE_HUB_V19.
+3. Cohérence de la mise à jour commerciale :
+   - mise à jour conditionnelle sur le statut précédemment lu ;
+   - en cas de modification concurrente, retour HTTP 409 invitant à recharger ;
+   - insertion de l'audit conditionnée à la confirmation de la ligne mise à jour ;
+   - vérification du résultat d'insertion du journal.
+4. Validation des demandes :
+   - format de date demandé vérifié lorsqu'une date est fournie.
+5. Identité de livraison :
+   - titre, description et libellé de coordination alignés sur V19.
+
+FONCTIONS CONSERVEES
+- MELOVA ÉCOUTE et son registre D1 ;
+- MELOVA SERVICES et son administration commerciale ;
+- journal d'audit des changements de statut ;
+- architecture et interfaces des modules existants ;
+- schéma SQL et migration non destructive V18.
+
+VALIDATIONS LOCALES
+- Syntaxe JavaScript du Worker : node --check réussi.
+- 29 blocs JavaScript inline : syntaxe contrôlée individuellement, aucune erreur.
+- 713 identifiants HTML : aucun doublon.
+- schema.sql et migrations/0001_initial.sql + 0002_services_audit.sql : exécution SQLite mémoire réussie.
+- Fichiers Cloudflare Pages présents à la racine : index.html, _worker.js, _headers, schema.sql.
+
+LIMITES
+Cette archive ne contient pas de preuve d'accès au compte Cloudflare du propriétaire.
+La disponibilité réelle de D1, le secret MELOVA_ADMIN_TOKEN, les tests Android/ordinateur,
+les services IA, les paiements, les SMS/GSM, les sauvegardes cloud et le backend RÉA
+doivent être validés séparément après déploiement et configuration.

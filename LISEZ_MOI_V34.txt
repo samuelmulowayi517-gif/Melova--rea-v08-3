@@ -1,0 +1,50 @@
+MELOVA — INSTRUCTIONS V34
+
+OBJECTIF
+Renforcer la confidentialité des suivis publics, limiter les consultations répétées,
+améliorer la politique de sécurité du contenu statique et aligner la version globale V34,
+sans retirer les fonctions antérieures.
+
+ÉVOLUTIONS V34
+1. /api/services/track est protégé par une limite de 30 consultations par minute et par IP,
+   avec clé IP pseudonymisée par HMAC et compteur atomique D1.
+2. /api/track (MELOVA ÉCOUTE) reçoit la même protection anti-énumération.
+3. Le suivi public SERVICES ne retourne plus la catégorie commerciale.
+4. Le suivi public ÉCOUTE ne retourne plus le sujet ni le service responsable.
+5. Les suivis publics conservent la référence, le statut et les dates utiles au suivi.
+6. La politique CSP des ressources statiques est ajoutée dans _headers ; elle interdit les
+   objets/plugins, limite les formulaires et cadres au site, et conserve les ressources
+   inline/HTTPS utilisées par l'interface actuelle.
+7. Métadonnées, Worker et endpoint /api/version alignés sur V34.
+8. Protections précédentes conservées : authentification admin, limitation des formulaires,
+   contrôle d'origine, consentement, limites de corps, audit et concurrence optimiste.
+
+CONFIGURATION REQUISE
+- Cloudflare Pages en mode Worker avancé.
+- Binding D1 : MELOVA_DB.
+- Secret MELOVA_ADMIN_TOKEN : 32 caractères minimum.
+- Secret MELOVA_RATE_LIMIT_SECRET : 32 caractères minimum.
+- Conserver les migrations 0001 à 0005 déjà appliquées ; aucune migration nouvelle.
+
+VALIDATION
+Exécuter : node tests/validate.mjs
+La validation contrôle les scripts intégrés, l'unicité des identifiants, la syntaxe Worker,
+les routes, les en-têtes API, les limites de corps, l'authentification, les soumissions,
+le suivi public, les contrôles de concurrence et l'existence de la CSP statique.
+
+DÉPLOIEMENT
+1. Sauvegarder D1 et conserver l'archive V33.
+2. Vérifier les bindings et secrets dans Cloudflare Pages.
+3. Déployer d'abord sur un environnement de préproduction.
+4. Vérifier /api/version, /api/health, /api/engines/status.
+5. Tester le dépôt puis le suivi de demandes SERVICES et ÉCOUTE avec des références de test.
+6. Vérifier l'affichage, les médias, l'import/export et les intégrations externes dans un vrai
+   navigateur Android et ordinateur avant promotion.
+7. Promouvoir en production seulement après validation D1 réelle.
+
+LIMITES
+Aucun déploiement distant, test D1 réel, test de charge, audit d'intrusion ni test matériel
+n'a été effectué. Les tests API utilisent un adaptateur D1 simulé. La CSP autorise encore
+les ressources HTTPS et les scripts/styles inline pour préserver la compatibilité ; un
+inventaire des domaines tiers est nécessaire avant une politique plus stricte. Les moteurs
+IA/audio/vidéo, paiements, SMS/GSM et sauvegarde cloud restent à raccorder et tester.

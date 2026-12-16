@@ -1,0 +1,41 @@
+RAPPORT DE CONSOLIDATION — MELOVA V29
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V28_CONSOLIDATION_OPERATIONNELLE.zip.
+
+OBJECTIF
+Renforcer la validation des requêtes d'écriture administrateur sans retirer les modules
+métiers, sans modifier le schéma D1 et sans casser les parcours V28.
+
+MODIFICATIONS
+1. Ajout d'un contrôle explicite Content-Type: application/json pour :
+   - POST /api/admin/services/update
+   - POST /api/admin/update
+2. Les requêtes non JSON sont rejetées avec HTTP 415 avant lecture ou traitement du corps.
+3. Conservation de l'authentification administrateur préalable.
+4. Actualisation des marqueurs de version de l'interface et du Worker en V29.
+5. Extension des tests automatisés :
+   - refus des contenus non JSON sur les deux routes d'administration ;
+   - refus anti-abus HTTP 429 après dépassement du quota ;
+   - présence de Retry-After sur la réponse 429.
+
+CONSERVATION
+- Interface et modules métiers V28 conservés, avec marqueurs de version actualisés.
+- Routes SERVICES et ÉCOUTE conservées.
+- Contrôle d'origine, HMAC anti-abus, authentification administrateur et diagnostics conservés.
+- schema.sql et migrations 0001 à 0004 inchangés.
+- Aucune nouvelle migration.
+- Aucun secret ni identifiant fournisseur ajouté.
+
+VALIDATION LOCALE
+Exécuter : node tests/validate.mjs.
+Les tests D1 utilisent un adaptateur simulé et ne remplacent pas les essais sur une vraie D1.
+
+NON RÉALISÉ
+- Aucun accès au compte Cloudflare, aux secrets ou à la D1 de production.
+- Aucun déploiement distant, test de charge ou test matériel.
+- Aucun raccordement fournisseur IA/audio/vidéo/paiement/SMS/cloud.
+
+DÉCISION
+V29 est une consolidation de code source validée localement. Le déploiement et la validation
+en production restent à effectuer dans le compte Cloudflare du propriétaire.

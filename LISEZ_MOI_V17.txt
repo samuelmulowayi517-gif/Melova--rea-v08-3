@@ -1,0 +1,49 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V17
+CONSOLIDATION ET VALIDATION STATIQUE
+PAQUET CLOUDFLARE PAGES — DÉPLOIEMENT DIRECT
+
+BASE DE TRAVAIL
+Archive V16 fournie par l’utilisateur : MELOVA_ECOSYSTEME_INTEGRE_V16_PROGRESSION_8.zip.
+
+TRAVAUX V17
+- Conservation de l’application V16 et de ses modules.
+- Alignement des libellés d’interface et des identifiants de service vers V17.
+- Conservation des routes API, du schéma D1 et des protections existantes.
+- Aucun moteur externe fictivement activé et aucune migration destructive ajoutée.
+- Ajout de ce rapport de validation et d'une procédure de recette terrain.
+
+VALIDATION STATIQUE EFFECTUÉE
+- Worker JavaScript : node --check réussi.
+- 29 blocs JavaScript intégrés dans index.html : node --check réussi.
+- Identifiants HTML : 709 contrôlés, aucun doublon.
+- Archive : index.html, _worker.js, _headers, schema.sql et migration initiale présents.
+- Schéma : trois tables D1 définies (ecoute_records, ecoute_audit, services_requests).
+
+CE QUE V17 NE CERTIFIE PAS
+- Le déploiement réel Cloudflare Pages.
+- La présence du binding D1 MELOVA_DB et l'exécution de schema.sql.
+- La présence du secret MELOVA_ADMIN_TOKEN (minimum 32 caractères aléatoires).
+- Les tests de création et de suivi des demandes sur D1.
+- Les tests audio sur téléphone Android et ordinateur.
+- La disponibilité des services IA externes, séparation audio, génération instrumentale/vidéo,
+  SMS/GSM, paiements, sauvegarde cloud ou pipelines design/digital.
+- Les routes /api/rea/*, qui dépendent d'un backend MELOVA RÉA distinct.
+
+PROCÉDURE DE DÉPLOIEMENT
+1. Dans Cloudflare Pages, associer la base D1 avec le binding exact MELOVA_DB.
+2. Exécuter schema.sql si les trois tables ne sont pas déjà présentes.
+3. Téléverser le contenu de l'archive en Direct Upload (fichiers à la racine).
+4. Définir MELOVA_ADMIN_TOKEN comme secret Cloudflare d'au moins 32 caractères aléatoires.
+   Ne jamais placer ce secret dans index.html ni le partager dans une conversation.
+5. Redéployer le projet.
+6. Ouvrir /api/engines/status puis /api/health et vérifier les résultats.
+7. Envoyer une demande MELOVA SERVICES et tester son suivi MS-….
+8. Envoyer une demande MELOVA ÉCOUTE, tester son suivi puis l'administration protégée.
+9. Tester Vitesse, Micro-Repair, lecture et export WAV avec un fichier audio non sensible.
+10. Répéter les tests sur Chrome Android et sur ordinateur.
+11. Tester séparément /api/rea/* seulement après raccordement du backend RÉA.
+
+IMPORTANT
+V17 est une consolidation de livraison et une validation statique du paquet.
+Le code applicatif et le schéma D1 sont conservés depuis V16. Les validations Cloudflare
+et les essais fonctionnels réels restent à effectuer après déploiement.

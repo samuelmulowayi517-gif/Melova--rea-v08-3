@@ -1,0 +1,22 @@
+RAPPORT DE CONSOLIDATION — MELOVA V35
+PROTECTION DES CONSULTATIONS PUBLIQUES CONTRE LES DÉCLENCHEMENTS INTER-ORIGINES
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V34_CONSOLIDATION_SECURITE_FIABILITE.zip.
+
+ÉVOLUTIONS
+- Vérification de l'en-tête Origin sur /api/services/track et /api/track lorsqu'il est présent.
+- Refus de Sec-Fetch-Site: cross-site avant la consommation du quota.
+- Conservation du contrôle HMAC + D1 de 30 consultations/minute/IP.
+- Conservation de la minimisation des champs publics et des protections V34 et antérieures.
+- Alignement des métadonnées et de l'endpoint de version en V35.
+- Ajout de tests couvrant le rejet des consultations inter-origines.
+- Aucune modification du schéma D1 ; aucune migration nouvelle.
+
+VALIDATION
+Commande : node tests/validate.mjs. Résultats détaillés dans RAPPORT_TESTS_V35.json.
+
+LIMITES
+Aucun déploiement distant ni test D1 réel. Aucun test de charge, audit d'intrusion ou test
+matériel. La CSP statique conserve les autorisations inline/HTTPS existantes et demande un
+inventaire des ressources tierces avant durcissement supplémentaire.

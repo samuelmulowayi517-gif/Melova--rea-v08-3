@@ -1,0 +1,38 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V26
+CONSOLIDATION DE VALIDATION ET COHÉRENCE DU PAQUET
+PAQUET CLOUDFLARE PAGES — DIRECT UPLOAD
+
+CONTENU À LA RACINE CLOUDFLARE PAGES
+- index.html
+- _worker.js
+- _headers
+- schema.sql
+
+CONFIGURATION CLOUDFLARE REQUISE
+- Binding D1 : MELOVA_DB
+- Secret : MELOVA_ADMIN_TOKEN (32 caractères minimum)
+- Secret : MELOVA_RATE_LIMIT_SECRET (32 caractères minimum)
+
+DÉPLOIEMENT
+Téléverser les quatre fichiers de la racine à la racine du projet Cloudflare Pages en mode compatible avec _worker.js.
+Configurer le binding D1 et les deux secrets dans les paramètres du projet avant les essais des fonctions serveur.
+
+BASE D1 EXISTANTE
+V26 ne modifie pas le schéma de données et n'ajoute aucune migration.
+Ne pas rejouer les migrations 0001 à 0004 sur une base déjà migrée.
+Pour une base entièrement neuve, exécuter schema.sql une seule fois.
+
+VALIDATION LOCALE
+Depuis le dossier du paquet :
+node tests/validate.mjs
+
+PORTÉE DES TESTS
+Les tests vérifient les scripts JavaScript intégrés, l'unicité des identifiants HTML, la syntaxe Worker, les marqueurs V26, les fichiers de déploiement et migrations, la route de version, les en-têtes de sécurité, les méthodes HTTP, OPTIONS, les erreurs JSON, la limite de taille du corps et l'échec fermé sans D1.
+
+LIMITES
+- Aucun déploiement distant n'est effectué par cette archive.
+- Aucun accès au compte Cloudflare, aux secrets ou à la D1 de production.
+- Aucun test de charge ni test physique Android/ordinateur.
+- Les fournisseurs IA, audio, vidéo, paiement, SMS/GSM et cloud ne sont pas raccordés par cette livraison.
+- Une interface ou une route présente ne prouve pas qu'un fournisseur externe est opérationnel.
+- Les tests locaux ne certifient pas le fonctionnement en production.

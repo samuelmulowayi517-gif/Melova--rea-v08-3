@@ -1,0 +1,39 @@
+RAPPORT DE CONSOLIDATION — MELOVA V23
+
+SOURCE
+Archive V22 : MELOVA_ECOSYSTEME_INTEGRE_V22_CONSOLIDATION_OPERATIONNELLE_SECURITE.zip
+
+OBJECTIF
+Faire évoluer la base V22 sans supprimer les modules existants, améliorer l'identification des versions déployées, renforcer les réponses API et rendre les limites des raccordements visibles.
+
+MODIFICATIONS
+- Worker et diagnostics identifiés V23.
+- Ajout de GET /api/version.
+- Ajout d'en-têtes de sécurité aux réponses JSON.
+- Refus des méthodes HTTP non supportées sur /api/*.
+- Contrôle de taille (100 Mo) et validation élémentaire du format avant analyse audio locale.
+- Orchestrateur local identifié V23.
+- Inventaire des connecteurs externes complété sans les déclarer actifs.
+- Commentaire schema.sql corrigé pour refléter l'empreinte HMAC-SHA-256.
+- Documentation V23 et script de validation ajoutés.
+
+CONSERVATION
+- Modules métiers et interface principale conservés.
+- Routes SERVICES et ÉCOUTE conservées.
+- Tables D1 et migrations existantes conservées.
+- Aucun secret intégré au code.
+- Aucune nouvelle migration D1 requise.
+
+À FAIRE CÔTÉ CLOUDFLARE
+- Vérifier MELOVA_DB.
+- Vérifier MELOVA_ADMIN_TOKEN (32 caractères minimum).
+- Vérifier MELOVA_RATE_LIMIT_SECRET (32 caractères minimum).
+- Déployer les fichiers à la racine Pages.
+- Vérifier /api/version, /api/health et /api/engines/status.
+
+NON RÉALISÉ
+- Aucun déploiement distant.
+- Aucun raccordement de fournisseur IA/audio/vidéo/paiement/SMS/cloud.
+- Aucun test de charge ni essai physique sur appareil.
+
+La version V23 améliore l'orchestration et la robustesse du paquet ; elle ne prétend pas que les connecteurs tiers sont déjà opérationnels.

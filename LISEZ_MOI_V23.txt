@@ -1,0 +1,54 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V23
+CONSOLIDATION GÉNÉRALE, DIAGNOSTICS ET SÉCURITÉ RENFORCÉE
+PAQUET CLOUDFLARE PAGES — DIRECT UPLOAD
+
+BASE
+- V22 est conservée comme base de sécurité et de persistance.
+- L'interface V22/V21 est conservée ; les changements V23 portent sur l'identification de version, le diagnostic et la robustesse de l'analyse audio locale.
+- Aucun moteur externe non configuré n'est déclaré connecté.
+
+CHANGEMENTS V23
+1. Version de service Worker identifiée V23 dans les diagnostics.
+2. Nouvelle route GET /api/version pour vérifier la version réellement déployée.
+3. Réponses JSON API renforcées avec no-store, nosniff, no-referrer, anti-framing et politique de permissions restrictive.
+4. Rejet explicite des méthodes HTTP non prises en charge sur les routes /api/*.
+5. Analyse audio locale : refus des fichiers de plus de 100 Mo et contrôle élémentaire du type/extension avant décodage.
+6. Orchestrateur local identifié V23 ; inventaire des connecteurs externes explicite.
+7. Correction du commentaire du schéma D1 : empreinte HMAC-SHA-256, et non SHA-256 simple.
+
+MOTEURS ET CONNECTEURS
+- Le bus d'événements local et le moteur Vitesse dans le navigateur sont détectés par l'interface.
+- SERVICES et ÉCOUTE disposent de routes Worker/D1, sous réserve de configuration et de tests en production.
+- La présence d'une interface ou d'un point d'accès ne prouve pas la disponibilité d'un fournisseur externe.
+- Séparation IA, génération vidéo, paiement, SMS/GSM, sauvegarde cloud, pipeline DIGITAL et moteur Design restent non connectés tant que leurs services et secrets ne sont pas configurés.
+
+CONFIGURATION CLOUDFLARE REQUISE
+Bindings / secrets à conserver :
+- D1 binding : MELOVA_DB
+- Secret : MELOVA_ADMIN_TOKEN (32 caractères minimum)
+- Secret : MELOVA_RATE_LIMIT_SECRET (32 caractères minimum)
+
+MIGRATIONS
+- Base D1 existante V22 : aucune nouvelle migration V23 requise.
+- Ne pas rejouer les migrations 0001 à 0004 sur une base déjà migrée.
+- Base entièrement neuve : exécuter schema.sql une seule fois.
+- Déployer index.html, _worker.js, _headers et schema.sql à la racine Pages.
+
+VÉRIFICATIONS APRÈS DÉPLOIEMENT
+1. GET /api/version : release doit être V23.
+2. GET /api/health : doit retourner ok=true si D1 et le secret HMAC sont configurés et les cinq tables présentes.
+3. GET /api/engines/status : examiner schema, missingTables, security et integrations.
+4. Tester une demande SERVICES et une demande ÉCOUTE avec des données de test.
+5. Tester l'administration avec le jeton administrateur sans l'inscrire dans l'interface publique.
+6. Effectuer les essais réels sur Android et ordinateur.
+
+TESTS LOCAUX
+Exécuter : node tests/validate.mjs
+Les tests vérifient les scripts intégrés, les identifiants HTML, la syntaxe Worker, la route version, l'échec fermé sans D1 et le rejet des méthodes HTTP non autorisées.
+
+LIMITES
+- Aucun déploiement Cloudflare n'a été effectué.
+- Aucun accès au compte Cloudflare ni aux secrets de production.
+- Aucun test réel sur D1 distante, aucun test de charge et aucun test physique Android/ordinateur.
+- Aucun fournisseur IA, vidéo, paiement, SMS/GSM ou sauvegarde cloud n'a été connecté par cette livraison.
+- Les tests locaux ne certifient pas la production.

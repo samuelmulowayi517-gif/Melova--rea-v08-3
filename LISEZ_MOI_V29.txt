@@ -1,0 +1,45 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V29
+CONSOLIDATION RENFORCÉE ET VALIDATION TECHNIQUE
+PAQUET CLOUDFLARE PAGES — DIRECT UPLOAD
+
+FICHIERS À LA RACINE CLOUDFLARE PAGES
+- index.html
+- _worker.js
+- _headers
+- schema.sql
+
+CONFIGURATION CLOUDFLARE REQUISE
+- Binding D1 : MELOVA_DB
+- Secret MELOVA_ADMIN_TOKEN : 32 caractères minimum
+- Secret MELOVA_RATE_LIMIT_SECRET : 32 caractères minimum
+
+ÉVOLUTIONS V29
+- Les routes d'écriture administrateur /api/admin/services/update et /api/admin/update
+  exigent désormais explicitement Content-Type: application/json.
+- Une requête administrateur authentifiée avec un autre type de contenu est rejetée
+  avec HTTP 415 avant tout traitement du corps.
+- Les tests couvrent les deux routes d'administration et le refus anti-abus HTTP 429,
+  avec l'en-tête Retry-After.
+- Les marqueurs d'interface et du Worker sont actualisés en V29.
+- Les acquis V28, routes publiques, contrôles d'origine, quotas HMAC/D1 et diagnostics
+  de disponibilité sont conservés.
+
+DÉPLOIEMENT
+Téléverser index.html, _worker.js, _headers et schema.sql à la racine Cloudflare Pages
+en mode compatible avec _worker.js. Configurer le binding D1 et les deux secrets.
+
+BASE D1 EXISTANTE
+Aucune modification du schéma D1. Aucune nouvelle migration.
+Ne pas rejouer les migrations 0001 à 0004 sur une base déjà migrée.
+Pour une base neuve, exécuter schema.sql une fois.
+
+VALIDATION LOCALE
+Depuis le dossier du paquet : node tests/validate.mjs
+
+LIMITES
+- Les tests D1 utilisent un adaptateur simulé.
+- Aucun accès au compte Cloudflare, aux secrets réels ou à la D1 de production.
+- Aucun déploiement distant, test de charge ou essai matériel Android/ordinateur.
+- IA, audio, vidéo, paiement, SMS/GSM et fournisseurs cloud ne sont pas raccordés
+  par cette livraison.
+- Une route ou une interface ne prouve pas qu'un moteur spécialisé est opérationnel.

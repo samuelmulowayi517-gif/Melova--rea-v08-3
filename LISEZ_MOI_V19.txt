@@ -1,0 +1,18 @@
+MELOVA V19 — CONSOLIDATION TECHNIQUE
+
+Cette livraison reprend V18 et conserve les fonctionnalités existantes.
+Elle améliore le diagnostic des quatre tables D1 et la robustesse de la mise à jour
+des statuts MELOVA SERVICES avec audit conditionnel.
+
+DÉPLOIEMENT
+1. Conserver le binding D1 MELOVA_DB.
+2. Si la base est déjà en V18, ne pas rejouer les migrations V18.
+3. Conserver le secret MELOVA_ADMIN_TOKEN dans les secrets Cloudflare.
+4. Téléverser index.html, _worker.js, _headers et schema.sql à la racine Pages.
+5. Redéployer, puis vérifier /api/health et /api/engines/status.
+6. Tester une demande de service, sa mise à jour et son journal d'audit.
+
+IMPORTANT
+Aucune migration SQL supplémentaire n'est requise pour V19.
+Ne jamais placer le jeton administrateur dans index.html ou dans une archive publique.
+Les connecteurs externes restent à configurer séparément.

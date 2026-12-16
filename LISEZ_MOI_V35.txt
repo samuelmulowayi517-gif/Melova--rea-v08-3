@@ -1,0 +1,35 @@
+MELOVA — INSTRUCTIONS V35
+
+OBJECTIF
+Poursuivre V34 en empêchant les sites tiers de déclencher les consultations publiques de suivi
+au nom des visiteurs, ce qui réduit le risque d'épuisement du quota anti-énumération.
+
+ÉVOLUTION V35
+1. /api/services/track et /api/track vérifient l'en-tête Origin lorsqu'il est présent.
+2. Les requêtes portant Sec-Fetch-Site: cross-site sont refusées avant de consommer le quota D1.
+3. Les limites HMAC + compteur atomique D1 de 30 consultations/minute et par IP sont conservées.
+4. Les données minimisées des suivis publics, les protections antérieures et les fonctions métier
+   sont conservées.
+5. Version du Worker, de l'interface et de /api/version alignée sur V35.
+6. Tests ajoutés pour le rejet des consultations inter-origines.
+
+CONFIGURATION
+- Cloudflare Pages en mode Worker avancé.
+- Binding D1 : MELOVA_DB.
+- Secret MELOVA_ADMIN_TOKEN : 32 caractères minimum.
+- Secret MELOVA_RATE_LIMIT_SECRET : 32 caractères minimum.
+- Aucune migration nouvelle ; conserver les migrations 0001 à 0005.
+
+VALIDATION
+Exécuter : node tests/validate.mjs
+
+DÉPLOIEMENT
+Sauvegarder D1, vérifier bindings et secrets, déployer en préproduction puis tester les deux
+routes de suivi depuis le même domaine et depuis une origine externe avant promotion.
+
+LIMITES
+Les tests locaux utilisent un adaptateur D1 simulé. Aucun déploiement Cloudflare, test D1 réel,
+test de charge, audit d'intrusion ou test matériel Android/ordinateur n'a été effectué.
+La CSP statique conserve des autorisations HTTPS et inline pour compatibilité ; un inventaire
+des ressources tierces est requis avant resserrement. Les intégrations IA/audio/vidéo, paiement,
+SMS/GSM et sauvegarde cloud restent à raccorder et tester.

@@ -1,0 +1,45 @@
+RAPPORT DE CONSOLIDATION — MELOVA V31
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V30_CONSOLIDATION_SECURITE_FIABILITE.zip.
+
+OBJECTIF
+Étendre à MELOVA SERVICES le contrôle de concurrence optimiste introduit dans MELOVA ÉCOUTE en V30,
+sans retirer les modules métiers ni modifier les règles fonctionnelles des statuts commerciaux.
+
+MODIFICATIONS
+1. Ajout de services_requests.updated_at.
+2. Nouvelle migration 0005 : ajoute la colonne sur une base existante et initialise les dossiers
+   historiques à partir de created_at.
+3. Le formulaire public initialise updated_at à la création du dossier.
+4. La liste administrateur renvoie updatedAt pour chaque demande.
+5. L'interface transmet expectedUpdatedAt lors de l'enregistrement d'un statut.
+6. Le Worker compare la version attendue à la version actuelle et effectue une mise à jour conditionnelle
+   sur reference + updated_at.
+7. L'entrée services_audit est liée à la version exacte écrite ; audited:true n'est renvoyé que si
+   les deux opérations du batch déclarent un changement.
+8. Les versions de l'interface et du Worker passent en V31.
+
+CONSERVATION
+- Interface métier V30 conservée et mise à jour, sans suppression de module.
+- Routes SERVICES et ÉCOUTE conservées.
+- Authentification administrateur, HMAC anti-abus, contrôle d'origine, limites de corps,
+  quotas, diagnostics et en-têtes de sécurité conservés.
+- Le mécanisme de concurrence optimiste ÉCOUTE V30 reste inchangé.
+
+VALIDATION LOCALE
+- Syntaxe Worker : OK.
+- 29 blocs JavaScript intégrés : OK.
+- 713 identifiants HTML, aucun doublon : OK.
+- Contrôles de régression Worker : 28 indicateurs OK.
+- Vérification de la migration SQLite : à confirmer par le contrôle de paquet avant diffusion.
+
+DÉPLOIEMENT
+- Base D1 V30 existante : appliquer migrations/0005_services_optimistic_concurrency.sql une seule fois.
+- Base neuve : utiliser schema.sql, qui inclut déjà updated_at ; ne pas appliquer 0005 ensuite.
+- Téléverser index.html, _worker.js et _headers dans Cloudflare Pages.
+
+NON RÉALISÉ
+Aucun accès au compte Cloudflare, aux secrets ou à la D1 de production.
+Aucun déploiement distant, test de charge ou test matériel Android/ordinateur.
+Les intégrations IA/audio/vidéo/paiement/SMS/cloud restent hors périmètre.

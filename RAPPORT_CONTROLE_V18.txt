@@ -1,0 +1,45 @@
+RAPPORT DE CONTRÔLE — MELOVA V18
+
+BASE SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V17_CONSOLIDATION_VALIDATION.zip
+
+TRAVAUX
+- Conservation de l'application V17 et des modules déjà présents.
+- Alignement du MELOVA ENGINE HUB et des libellés techniques sur V18.
+- Ajout de services_audit dans schema.sql et migration non destructive 0002.
+- Ajout de POST /api/admin/services/update avec authentification administrateur,
+  liste blanche des statuts, mise à jour du dossier et insertion du journal d'audit.
+- Ajout de GET /api/admin/services/audit, protégé par le même jeton.
+- Ajout d'un panneau d'administration des demandes MELOVA SERVICES dans le HUB.
+- Diagnostic Worker/D1 étendu à la quatrième table.
+
+VALIDATIONS STATIQUES EFFECTUÉES
+- _worker.js : node --check réussi.
+- 29 blocs JavaScript inline de index.html : syntaxe contrôlée individuellement.
+- Identifiants HTML : 713 contrôlés, aucun doublon.
+- SQL : schema.sql et migrations exécutés dans SQLite mémoire sans erreur.
+- Tables obtenues : ecoute_records, ecoute_audit, services_requests, services_audit.
+- Les fichiers de déploiement sont présents à la racine.
+
+LIMITES NON CERTIFIÉES
+- Aucun accès au compte Cloudflare du propriétaire, au binding D1 réel ou à ses secrets.
+- Aucun test de bout en bout sur le domaine Pages en production.
+- Aucun test physique sur le téléphone Android ou sur ordinateur.
+- Aucun service IA audio, SMS, paiement, vidéo ou sauvegarde cloud externe activé.
+- Les interfaces existantes ne prouvent pas, à elles seules, que les fournisseurs externes sont raccordés.
+
+RECETTE APRÈS DÉPLOIEMENT
+1. Base V17 : exécuter migrations/0002_services_audit.sql une fois.
+2. Base neuve : exécuter schema.sql.
+3. Vérifier le binding D1 MELOVA_DB.
+4. Définir MELOVA_ADMIN_TOKEN comme secret d'au moins 32 caractères aléatoires.
+5. Déployer le contenu de l'archive à la racine de Pages.
+6. Vérifier /api/engines/status et /api/health : les quatre tables doivent être vraies.
+7. Créer une demande MELOVA SERVICES, puis la charger dans le panneau d'administration.
+8. Modifier son statut et vérifier que la réponse confirme audited=true.
+9. Vérifier GET /api/admin/services/audit?reference=MS-... avec le jeton.
+10. Vérifier le suivi public, puis réaliser les essais ÉCOUTE et audio sur Android/ordinateur.
+
+CONCLUSION
+V18 apporte une fonction métier serveur supplémentaire, avec contrôle d'accès et audit.
+La validation de l'environnement Cloudflare et la recette sur appareils restent à effectuer.

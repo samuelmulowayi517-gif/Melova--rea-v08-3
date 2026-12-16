@@ -1,0 +1,20 @@
+MELOVA V18 — INTÉGRATION OPÉRATIONNELLE
+
+V18 part de la base V17 et conserve ses fonctions existantes.
+
+Ce qui est ajouté :
+• journal d'audit des changements de statut MELOVA SERVICES ;
+• administration des demandes commerciales depuis MELOVA ENGINE HUB ;
+• contrôle de présence de la table services_audit dans le diagnostic D1 ;
+• routes Worker protégées pour modifier un statut et lire le journal d'audit ;
+• migration D1 non destructive 0002_services_audit.sql.
+
+Pour une base V17 existante : exécuter migrations/0002_services_audit.sql une fois.
+Pour une base neuve : exécuter schema.sql.
+Configurer MELOVA_DB et MELOVA_ADMIN_TOKEN dans Cloudflare Pages avant les tests.
+
+Le moteur IA audio, la génération vidéo, les paiements, les SMS/GSM et les sauvegardes
+cloud ne sont pas déclarés actifs. Ils nécessitent des fournisseurs, des secrets et des
+intégrations dédiées.
+
+Consulter README.txt et RAPPORT_CONTROLE_V18.txt avant le déploiement.

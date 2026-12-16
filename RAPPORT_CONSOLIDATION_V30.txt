@@ -1,0 +1,46 @@
+RAPPORT DE CONSOLIDATION — MELOVA V30
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V29_CONSOLIDATION_RENFORCEE.zip.
+
+OBJECTIF
+Renforcer la fiabilité des mises à jour du registre MELOVA ÉCOUTE sans retirer les modules
+métiers, sans modifier le schéma D1 et sans casser les parcours V29.
+
+MODIFICATIONS
+1. La route POST /api/admin/update relit maintenant le dossier courant dans ecoute_records.
+2. La mise à jour utilise une condition optimiste sur reference et updated_at. Si le dossier
+   a changé depuis sa lecture, la requête est refusée avec HTTP 409.
+3. L'entrée ecoute_audit est conditionnée à l'existence de la version exacte qui vient d'être
+   écrite : référence, updated_at et record_json doivent correspondre.
+4. Le Worker vérifie les compteurs de modifications des deux opérations D1 et ne renvoie
+   audited: true que si la mise à jour et l'audit sont confirmés.
+5. Les détails d'audit consignent les valeurs précédentes et nouvelles du statut et du
+   département.
+6. Les marqueurs de version du Worker, de l'interface et de /api/version sont actualisés V30.
+
+CONSERVATION
+- Interface et modules métiers V29 conservés, avec actualisation des marqueurs de version.
+- Routes SERVICES et ÉCOUTE conservées.
+- Contrôle d'origine, HMAC anti-abus, authentification administrateur et diagnostics conservés.
+- schema.sql et migrations 0001 à 0004 inchangés.
+- Aucune nouvelle migration et aucun secret fournisseur ajouté.
+
+VALIDATION LOCALE
+- Syntaxe du Worker : OK.
+- 29 blocs JavaScript intégrés à index.html : OK.
+- 713 identifiants HTML, aucun doublon : OK.
+- Routes API, méthodes HTTP, en-têtes de sécurité, limites de corps, authentification,
+  contrôles d'origine, consentement SERVICES, suivi commercial et quota public : OK.
+- Contrôles de régression V30 sur la concurrence optimiste ÉCOUTE et la confirmation
+  de l'écriture d'audit : OK.
+- Migrations SQL 0001 à 0004 : contrôle SQLite local sur base neuve.
+
+NON RÉALISÉ
+- Aucun accès au compte Cloudflare, aux secrets ou à la D1 de production.
+- Aucun déploiement distant, test de charge ou test matériel.
+- Aucun raccordement fournisseur IA/audio/vidéo/paiement/SMS/cloud.
+
+DÉCISION
+V30 est une consolidation de code source validée localement. Le déploiement et la validation
+sur Cloudflare Pages/D1 restent à effectuer dans le compte Cloudflare du propriétaire.

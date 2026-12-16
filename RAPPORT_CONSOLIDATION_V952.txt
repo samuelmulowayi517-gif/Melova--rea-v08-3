@@ -1,0 +1,28 @@
+RAPPORT DE CONSOLIDATION — MELOVA V952
+PROGRESSION 30 — VALIDATION STRICTE DES ADRESSES IP
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V36_SECURITE_ANTI_ABUS.zip (Progression 29).
+
+ÉVOLUTION
+- Remplacement du contrôle de caractères IP par une validation IPv4/IPv6 stricte.
+- IPv4 : quatre octets décimaux de 0 à 255, sans zéros initiaux ambigus.
+- IPv6 : huit groupes hexadécimaux, ou compression :: valide ; prise en charge
+  d'une IPv4 terminale intégrée.
+- Rejet des zones IPv6, crochets, groupes hors plage, groupes surnuméraires
+  et métadonnées malformées.
+- Les rejets surviennent avant la consommation du quota D1.
+- Conservation de HMAC-SHA-256, des protections d'origine et du quota.
+- Aucun changement de schéma D1 ni nouvelle migration.
+
+VALIDATION
+Commande : node tests/validate.mjs.
+Les résultats sont consignés dans RAPPORT_TESTS_V952.json.
+
+LIMITES
+Validation locale avec D1 simulée uniquement. Aucun déploiement Cloudflare,
+test D1 réel, test de charge, audit d'intrusion ou test matériel n'a été effectué.
+
+CORRECTION DE CONTRÔLE COMPLÉMENTAIRE
+- Rejet explicite des adresses IPv6 avec un deux-points isolé en première ou dernière position.
+- Deux cas négatifs supplémentaires sont couverts par tests/validate.mjs.

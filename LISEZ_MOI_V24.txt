@@ -1,0 +1,40 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V24
+CONSOLIDATION DE ROBUSTESSE API ET SÉCURITÉ DES REQUÊTES
+PAQUET CLOUDFLARE PAGES — DIRECT UPLOAD
+
+BASE ET CONSERVATION
+- V23 est conservée comme base fonctionnelle.
+- L'interface et les modules métiers restent présents.
+- SERVICES, ÉCOUTE, leurs routes D1 et les migrations existantes sont conservés.
+- Aucun secret ni identifiant fournisseur n'est intégré à l'archive.
+
+CHANGEMENTS V24
+1. Identification du Worker, de l'orchestrateur et des diagnostics en V24.
+2. GET /api/version retourne release=V24.
+3. Lecture des corps JSON en flux avec plafond appliqué pendant la lecture, en complément du contrôle Content-Length.
+4. Déclaration explicite des méthodes autorisées pour chaque route API connue ; une méthode incorrecte retourne HTTP 405 et l'en-tête Allow approprié.
+5. En-têtes de sécurité uniformisés sur les réponses JSON, y compris limitation de débit, erreurs et routes inconnues.
+6. Tests étendus : version, en-têtes, méthodes, route inconnue, OPTIONS, échec fermé sans D1.
+
+CONFIGURATION CLOUDFLARE À CONSERVER
+- D1 binding : MELOVA_DB
+- Secret : MELOVA_ADMIN_TOKEN (32 caractères minimum)
+- Secret : MELOVA_RATE_LIMIT_SECRET (32 caractères minimum)
+- Déployer index.html, _worker.js, _headers et schema.sql à la racine Pages.
+
+MIGRATIONS
+- Depuis V23 : aucune nouvelle migration D1 requise.
+- Ne pas rejouer les migrations 0001 à 0004 sur une base déjà migrée.
+- Base entièrement neuve : exécuter schema.sql une seule fois.
+
+VALIDATION LOCALE
+Exécuter : node tests/validate.mjs
+Les tests locaux couvrent la syntaxe, l'unicité des identifiants HTML, les scripts intégrés, la version, les en-têtes de sécurité, les méthodes de routes, OPTIONS, la route inconnue et l'échec fermé de /api/health sans D1.
+
+LIMITES NON LEVÉES
+- Aucun déploiement distant ni accès au compte Cloudflare.
+- Aucune vérification de secrets, D1 distante ou configuration de production.
+- Aucun test de charge ni essai physique Android/ordinateur.
+- Les fournisseurs IA/audio/vidéo/paiement/SMS/GSM/cloud ne sont pas connectés par cette livraison.
+- Les moteurs RÉA qui nécessitent un Worker externe restent dépendants de ce service distinct.
+- Les tests locaux ne certifient pas le fonctionnement en production.

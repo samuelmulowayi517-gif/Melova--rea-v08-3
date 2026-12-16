@@ -1,0 +1,36 @@
+MELOVA V20 — CONSOLIDATION ET VALIDATION TECHNIQUE
+
+Cette livraison reprend l'archive V19 et conserve les modules, interfaces et fonctions
+existants. Elle ne remplace pas les moteurs spécialisés qui restent à connecter.
+
+AMÉLIORATIONS V20
+1. Diagnostic cohérent : /api/engines/status renvoie désormais ok=false et HTTP 503
+   lorsque D1 n'est pas configurée ou que l'une des quatre tables attendues manque.
+2. Le statut ecouteApi reflète la présence réelle de ecoute_records au lieu d'être
+   annoncé comme actif sans vérification.
+3. Les diagnostics et identifiants de service portent l'identité V20.
+4. La date demandée dans MELOVA SERVICES est contrôlée comme une vraie date calendaire
+   YYYY-MM-DD : les dates impossibles (ex. 2026-02-31) sont refusées.
+5. Les libellés de l'interface et les exports actifs sont alignés sur V20.
+
+DÉPLOIEMENT CLOUDFLARE PAGES
+1. Conserver le binding D1 nommé exactement MELOVA_DB.
+2. Conserver le secret MELOVA_ADMIN_TOKEN dans les secrets Cloudflare. Il doit avoir
+   au moins 32 caractères. Ne jamais l'inscrire dans index.html ni dans l'archive.
+3. Téléverser le contenu de l'archive à la racine du projet Pages : index.html,
+   _worker.js, _headers et schema.sql doivent être à la racine.
+4. Pour une base neuve, exécuter schema.sql une seule fois.
+5. Pour une base existante créée avec V18/V19, aucune migration SQL supplémentaire
+   n'est requise pour V20 : les quatre tables attendues sont déjà définies.
+6. Redéployer puis vérifier /api/health et /api/engines/status.
+7. Tester une nouvelle demande MELOVA SERVICES, son suivi et la mise à jour de statut
+   dans l'administration, puis contrôler le journal /api/admin/services/audit.
+8. Tester MELOVA ÉCOUTE : création, suivi et administration.
+
+IMPORTANT
+- Une réponse HTTP 503 du diagnostic indique que D1 ou son schéma n'est pas prêt.
+- Les moteurs IA audio, génération instrumentale, vidéo, SMS/GSM, paiements, sauvegarde
+  cloud et backend MELOVA RÉA ne sont pas activés par cette archive.
+- Les contrôles statiques locaux ne prouvent pas que les bindings, secrets, comptes,
+  services tiers ou appareils réels sont configurés. La recette finale doit être faite
+  sur le domaine Cloudflare déployé et sur Android/ordinateur.

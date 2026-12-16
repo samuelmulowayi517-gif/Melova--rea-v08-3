@@ -1,0 +1,25 @@
+MELOVA — PROGRESSION 30 — PREPARATION V953
+
+Base : archive V952 fournie par l'utilisateur. V952 original conserve dans l'archive source, non modifie.
+
+Changement prepare :
+- Ajout de POST /api/audio/separate dans _worker.js.
+- Le Worker lit le secret FAL_KEY uniquement depuis env.FAL_KEY ; aucune cle n'est integree au navigateur ni aux fichiers.
+- Envoi multipart d'un fichier audio (limite provisoire 8 Mo) vers le Worker.
+- Appel serveur a fal.ai / fal-ai/demucs avec htdemucs_6s et retour des stems disponibles : vocals, drums, bass, other, guitar, piano.
+- Interface adaptee pour ecouter/ouvrir les pistes retournees.
+
+CONFIGURATION REQUISE
+- Secret Cloudflare Worker : FAL_KEY (nom exact, valeur deja configuree par l'utilisateur selon ses indications).
+- Aucun secret FAL_KEY n'est present dans cette archive.
+- L'appel fal.ai consomme des credits selon le compte et le modele.
+
+LIMITES / VALIDATION
+- Cette archive est une preparation de code, pas un deploiement.
+- Le comportement distant fal.ai n'a pas ete execute depuis cet environnement.
+- Verifier que le Worker Cloudflare Pages autorise les requetes sortantes et que la cle a acces au modele.
+- La limite 8 Mo est volontairement prudente pour le passage en data URI via Worker.
+- Le modele renvoie des stems distincts ; l'interface ne pretend pas reconstruire automatiquement un seul fichier d'accompagnement.
+- Aucun test materiel, micro, D1 distant, Worker distant ou facture fal.ai n'a ete effectue.
+
+Deploiement recommande : preproduction uniquement, puis test avec un court fichier audio non sensible avant toute mise en production.

@@ -1,0 +1,10 @@
+MELOVA V30 — CONSOLIDATION SÉCURITÉ ET FIABILITÉ
+
+Cette version part de V29 et renforce la route d'administration MELOVA ÉCOUTE.
+Le contrôle de concurrence optimiste évite qu'une modification récente soit écrasée
+par une ancienne copie du dossier. Le journal d'audit doit confirmer la même version
+que celle qui vient d'être enregistrée.
+
+Aucun changement du schéma D1 : les migrations existantes ne doivent pas être rejouées.
+Consulter README.txt pour le déploiement et les limites de validation.
+Exécuter node tests/validate.mjs pour reproduire les contrôles locaux.

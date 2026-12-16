@@ -1,0 +1,19 @@
+RAPPORT DE TESTS LOCAUX — MELOVA V22
+
+Contrôles exécutés sur l'archive V22 :
+- Syntaxe Worker Cloudflare (_worker.js) : OK avec node --check.
+- Scripts JavaScript intégrés à index.html : 29 blocs vérifiés, OK.
+- Identifiants HTML : 713 identifiants, aucun doublon.
+- Migrations SQL 0001 + 0002 + 0003 + 0004 : exécution séquentielle sur SQLite neuf, OK.
+- Table public_rate_limits : présente.
+- Index idx_public_rate_limits_updated : présent.
+- Présence du secret HMAC MELOVA_RATE_LIMIT_SECRET et du contrôle d'échec fermé : vérifiée.
+- Présence de la purge ciblée des compteurs de plus de 48 heures : vérifiée.
+- index.html : conservé sans modification par rapport à la V21.
+
+Portée et limites :
+Ces contrôles sont des tests locaux de syntaxe, de structure et de logique SQL.
+Ils ne constituent pas des tests d'intégration exécutés sur Cloudflare Pages/D1.
+Aucun déploiement, test de charge, test de quota en production, test Android ou
+ordinateur n'a été effectué. La présence des moteurs dans l'interface ne prouve
+pas que les fournisseurs IA, vidéo, paiement, SMS/GSM ou cloud sont raccordés.

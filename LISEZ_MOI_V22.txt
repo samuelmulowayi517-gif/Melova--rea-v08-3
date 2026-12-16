@@ -1,0 +1,55 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V22
+CONSOLIDATION OPÉRATIONNELLE ET SÉCURITÉ RENFORCÉE
+PAQUET CLOUDFLARE PAGES — DIRECT UPLOAD
+
+BASE DE LIVRAISON
+V22 conserve l'interface et les modules V21. Les changements portent sur la protection
+des soumissions publiques et les diagnostics de configuration.
+
+CHANGEMENTS V22
+1. Remplacement du SHA-256 simple par HMAC-SHA-256 pour l'empreinte du client.
+2. Nouveau secret Cloudflare obligatoire : MELOVA_RATE_LIMIT_SECRET (32 caractères minimum).
+   Le Worker échoue fermé avec HTTP 503 si ce secret manque ou ne peut être initialisé.
+3. Nettoyage opportuniste à faible fréquence des compteurs anti-abus de plus de 48 heures.
+   Le nettoyage est non bloquant ; le quota demeure prioritaire.
+4. Index de maintenance idempotent dans migrations/0004_rate_limit_maintenance.sql.
+5. Diagnostics /api/health et /api/engines/status étendus à la configuration du secret.
+
+CONFIGURATION CLOUDFLARE
+- Binding D1 : MELOVA_DB (inchangé).
+- Secret administrateur : MELOVA_ADMIN_TOKEN (32 caractères minimum, inchangé).
+- Nouveau secret : MELOVA_RATE_LIMIT_SECRET (32 caractères minimum, aléatoire, secret).
+  Générer une valeur longue et imprévisible dans un gestionnaire de secrets.
+  Ne jamais inscrire ce secret dans index.html, _worker.js ou dans l'archive.
+- Base D1 existante V21 : exécuter UNE seule fois
+  migrations/0004_rate_limit_maintenance.sql
+- Ne pas rejouer les migrations 0001, 0002 ou 0003 sur une base déjà migrée.
+- Base entièrement neuve : exécuter schema.sql une seule fois.
+- Téléverser index.html, _worker.js, _headers et schema.sql à la racine Pages.
+- Redéployer puis vérifier /api/health et /api/engines/status.
+  La base, les cinq tables et rateLimitSecretConfigured doivent être prêts.
+
+ROUTES PRINCIPALES
+GET /api/health
+GET /api/engines/status
+POST /api/services/requests
+GET /api/services/track?reference=MS-...
+GET /api/admin/services/requests (Bearer token)
+POST /api/admin/services/update (Bearer token)
+GET /api/admin/services/audit (Bearer token)
+POST /api/events
+GET /api/track?reference=ME-...
+GET /api/admin/records (Bearer token)
+POST /api/admin/update (Bearer token)
+
+LIMITES
+Cette livraison ne déploie rien dans le compte Cloudflare et ne crée aucun secret.
+Elle ne connecte pas automatiquement les services IA audio, vidéo, paiements, SMS/GSM,
+sauvegarde cloud ou backend MELOVA RÉA. Ces intégrations nécessitent leurs services,
+identifiants et essais dédiés. Les tests locaux ne prouvent pas le fonctionnement
+en production ni sur les appareils Android/ordinateur.
+
+SÉCURITÉ
+Les secrets doivent rester exclusivement dans les paramètres Cloudflare.
+Le HMAC réduit l'exposition des identifiants de quota ; il ne rend pas le service
+anonyme et ne remplace pas WAF, Turnstile, surveillance ou règles anti-abus adaptées.

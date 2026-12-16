@@ -1,0 +1,34 @@
+RAPPORT DE CONTRÔLE COMPLÉMENTAIRE — MELOVA V18 (CORRECTION DE COHÉRENCE)
+
+Archive examinée : MELOVA_ECOSYSTEME_INTEGRE_V18_INTEGRATION_OPERATIONNELLE.zip
+
+Contrôles reproduits :
+- Syntaxe Worker : node --check réussi.
+- 29 blocs JavaScript inline de index.html : syntaxe contrôlée individuellement.
+- 713 identifiants HTML : aucun doublon détecté.
+- schema.sql et migrations/0002_services_audit.sql : exécution SQLite mémoire réussie.
+- Administration commerciale : routes GET demandes, POST mise à jour et GET audit présentes.
+- Les trois routes d'administration vérifient le jeton MELOVA_ADMIN_TOKEN.
+- La mise à jour de statut et l'insertion du journal sont envoyées dans un batch D1.
+- La liste des statuts commerciaux est limitée à une liste blanche.
+
+Corrections de cohérence apportées dans cette archive :
+- Titre et description HTML alignés sur V18 / Progression 10.
+- Libellés visibles du module MELOVA ÉCOUTE et nom d'export alignés sur V18.
+- Commentaire d'en-tête du Worker aligné sur V18.
+
+Limites :
+- Contrôle statique local uniquement.
+- Aucun accès au compte Cloudflare, au binding D1, au secret administrateur ni au domaine déployé.
+- Aucun test de bout en bout en production ni sur appareil Android.
+- Les connecteurs IA audio, vidéo, paiement, SMS/GSM, stockage cloud, Design et Digital restent à raccorder.
+- Les routes MELOVA RÉA dépendent d'un backend distinct.
+
+Déploiement :
+- Pour une base D1 issue de V17, exécuter une seule fois migrations/0002_services_audit.sql.
+- Pour une base neuve, exécuter schema.sql.
+- Vérifier le binding MELOVA_DB et configurer MELOVA_ADMIN_TOKEN comme secret Cloudflare d'au moins 32 caractères aléatoires.
+- Déployer index.html, _worker.js, _headers et schema.sql à la racine.
+- Vérifier /api/engines/status et /api/health, puis tester la création, l'administration, la mise à jour et l'audit d'une demande MELOVA SERVICES.
+
+Cette archive ne doit pas être considérée comme validée en production avant la recette Cloudflare.

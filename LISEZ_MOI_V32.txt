@@ -1,0 +1,31 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V32
+CONSOLIDATION DU JETON DE CONCURRENCE MELOVA SERVICES
+
+FICHIERS À LA RACINE CLOUDFLARE PAGES
+- index.html
+- _worker.js
+- _headers
+- schema.sql
+
+CONFIGURATION
+- Binding D1 : MELOVA_DB
+- Secret MELOVA_ADMIN_TOKEN : 32 caractères minimum
+- Secret MELOVA_RATE_LIMIT_SECRET : 32 caractères minimum
+
+CORRECTION V32
+Le jeton de version utilisé par MELOVA SERVICES associe désormais l'horodatage ISO à un UUID.
+Cela évite les collisions lorsque deux modifications sont générées dans la même milliseconde.
+Le jeton est opaque : l'interface le conserve et le renvoie sans le modifier.
+
+DÉPLOIEMENT
+Aucune nouvelle migration n'est requise si la base est déjà conforme au schéma V31.
+Téléverser index.html, _worker.js et _headers dans Cloudflare Pages.
+Conserver les bindings et secrets existants.
+
+VALIDATION LOCALE
+Depuis le dossier du paquet : node tests/validate.mjs
+
+LIMITES
+Les tests Worker utilisent un adaptateur D1 simulé.
+Aucun accès à Cloudflare, aucun déploiement distant, aucun test de charge ou test matériel.
+Les intégrations IA/audio/vidéo/paiement/SMS/cloud ne sont pas raccordées par cette livraison.

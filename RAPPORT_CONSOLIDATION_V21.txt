@@ -1,0 +1,22 @@
+RAPPORT DE CONSOLIDATION — MELOVA V21
+
+Objectif : renforcer les dépôts publics sans modifier l'architecture fonctionnelle
+existante de MELOVA SERVICES et MELOVA ÉCOUTE.
+
+Changements livrés :
+- Ajout de protectPublicSubmission dans _worker.js.
+- Contrôle d'origine HTTP et Sec-Fetch-Site pour les soumissions publiques.
+- Exigence application/json sur les deux routes publiques.
+- Quotas D1 atomiques : SERVICES 6/minute/IP, ÉCOUTE 8/minute/IP.
+- Empreinte SHA-256 de l'IP ; aucune adresse IP en clair n'est persistée.
+- HTTP 429 avec Retry-After en cas de dépassement.
+- Échec fermé HTTP 503 si le compteur D1 n'est pas disponible.
+- Vérification de public_rate_limits dans les diagnostics de santé.
+- Validation de l'e-mail dans normalizeRecord.
+- Migration 0003 et schéma complet mis à jour.
+
+Contrôles réalisés après modification : voir RAPPORT_TESTS_V21.txt.
+
+Avertissement : aucun déploiement Cloudflare n'a été exécuté depuis cette livraison.
+La migration D1 et les essais de production doivent être réalisés dans le compte Cloudflare
+qui héberge le projet.

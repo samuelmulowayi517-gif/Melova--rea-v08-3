@@ -1,0 +1,44 @@
+RAPPORT DE CONSOLIDATION — MELOVA V20
+Base de travail : MELOVA_ECOSYSTEME_INTEGRE_V19_CONSOLIDATION_TECHNIQUE.zip
+
+OBJECTIF
+Conserver les fonctionnalités V19 et améliorer la cohérence du diagnostic central,
+la validation des données commerciales et l'identité de la livraison.
+
+MODIFICATIONS V20
+1. /api/engines/status
+   - ok reflète désormais la disponibilité de D1 et la présence des quatre tables ;
+   - HTTP 503 est renvoyé si le schéma n'est pas prêt ;
+   - ecouteApi dépend de la présence réelle de ecoute_records.
+2. /api/health
+   - identité de service alignée sur MELOVA_ECOSYSTEME_V20 ;
+   - contrôle des quatre tables conservé.
+3. MELOVA SERVICES
+   - validation calendaire réelle de requestedDate au format YYYY-MM-DD ;
+   - les dates impossibles sont rejetées, pas seulement les formats incorrects.
+4. Interface
+   - titres, diagnostics, identité du moteur et export MELOVA ÉCOUTE alignés sur V20.
+5. Documentation
+   - instructions V20 séparées des rapports historiques V17/V18/V19.
+
+CONTRÔLES LOCAUX EFFECTUÉS
+- node --check _worker.js : réussi.
+- 29 scripts JavaScript inline de index.html : vérifiés individuellement, sans erreur de syntaxe.
+- 711 identifiants HTML : aucun doublon détecté.
+- schema.sql : exécution SQLite mémoire réussie.
+- migrations/0001_initial.sql puis migrations/0002_services_audit.sql : exécution SQLite mémoire réussie.
+- Fichiers de déploiement présents à la racine : index.html, _worker.js, _headers, schema.sql.
+
+LIMITES ET RECETTE RESTANTE
+- Aucun accès au compte Cloudflare du propriétaire n'est fourni par cette archive.
+- Le binding D1, le secret MELOVA_ADMIN_TOKEN et les données de production ne peuvent pas
+  être vérifiés depuis le contrôle local.
+- Les tests de bout en bout sur le domaine déployé, Android et ordinateur restent requis.
+- Les services IA audio, vidéo, paiements, SMS/GSM, stockage cloud et backend MELOVA RÉA
+  ne sont pas fournis/activés par ces changements.
+- Une protection anti-abus (limitation de débit / contrôle automatisé) doit être configurée
+  pour les formulaires publics avant une ouverture à grande échelle.
+
+CONCLUSION
+V20 est une consolidation technique des contrôles présents, pas une certification de
+production ni l'activation des connecteurs externes non fournis.

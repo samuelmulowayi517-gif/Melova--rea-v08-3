@@ -1,0 +1,36 @@
+RAPPORT DE CONSOLIDATION — MELOVA V26
+
+SOURCE
+Archive MELOVA_ECOSYSTEME_INTEGRE_V25_CONSOLIDATION_API_TESTS.zip.
+
+OBJECTIF
+Préparer une livraison V26 de validation en conservant les modules métiers, l'interface, le Worker, les routes, les tables et les migrations existantes.
+
+MODIFICATIONS
+- Marqueurs de version du Worker, de l'orchestrateur et des modules ÉCOUTE actualisés en V26.
+- GET /api/version et /api/engines/status identifient V26.
+- Script de validation étendu : présence des fichiers de déploiement et migrations, contrôle du bloc ROUTE_METHODS et en-têtes de sécurité sur les réponses 405.
+- Ajout des documents LISEZ_MOI_V26.txt et RAPPORT_CONSOLIDATION_V26.txt afin d'aligner la documentation avec le contenu réel du paquet.
+
+CONSERVATION
+- Interface et modules métiers conservés.
+- Routes SERVICES et ÉCOUTE conservées.
+- Schéma D1 et migrations 0001 à 0004 conservés.
+- Aucune nouvelle migration D1.
+- Aucun secret ni identifiant fournisseur ajouté.
+
+VALIDATION
+Exécuter : node tests/validate.mjs.
+Les tests couvrent la syntaxe des scripts, les identifiants HTML, la syntaxe Worker, les marqueurs V26, les fichiers de déploiement/migrations, la version API, les en-têtes de sécurité, les méthodes, OPTIONS, la route inconnue, l'échec fermé sans D1, la limite de taille et le rejet du JSON invalide.
+
+CONFIGURATION À VÉRIFIER SUR CLOUDFLARE
+- Binding D1 : MELOVA_DB.
+- Secret MELOVA_ADMIN_TOKEN (32 caractères minimum).
+- Secret MELOVA_RATE_LIMIT_SECRET (32 caractères minimum).
+- Après déploiement, vérifier /api/version, /api/health et /api/engines/status.
+
+NON RÉALISÉ
+- Aucun déploiement distant ni test de la D1 de production.
+- Aucun test de charge ou essai physique sur appareil.
+- Aucun raccordement de fournisseur IA/audio/vidéo/paiement/SMS/cloud.
+- Les tests locaux ne certifient pas la production.

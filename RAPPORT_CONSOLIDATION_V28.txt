@@ -1,0 +1,28 @@
+RAPPORT DE CONSOLIDATION — MELOVA V28
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V27_CONSOLIDATION_FONCTIONNELLE.zip.
+
+OBJECTIF
+Renforcer la fiabilité du diagnostic opérationnel sans retirer les modules métiers ni modifier D1.
+
+MODIFICATIONS
+- /api/engines/status exige les cinq tables D1 et les deux secrets serveur requis.
+- /api/health exige MELOVA_RATE_LIMIT_SECRET et MELOVA_ADMIN_TOKEN.
+- Les diagnostics exposent séparément les deux indicateurs de configuration.
+- Tests de non-régression : secret administrateur absent => 503; configuration complète simulée => 200.
+- Marqueurs actifs de l'interface, de l'orchestrateur et du Worker actualisés en V28.
+
+CONSERVATION
+- Modules métiers et interface V27 conservés avec marqueurs actualisés.
+- Routes SERVICES et ÉCOUTE conservées.
+- schema.sql et migrations 0001 à 0004 inchangés.
+- Aucun secret ni identifiant fournisseur ajouté.
+
+VALIDATION
+Exécuter : node tests/validate.mjs. Les tests D1 utilisent un adaptateur simulé.
+
+NON RÉALISÉ
+- Aucun accès au compte Cloudflare, aux secrets ou à la D1 de production.
+- Aucun déploiement distant, test de charge ou test matériel.
+- Aucun raccordement fournisseur IA/audio/vidéo/paiement/SMS/cloud.

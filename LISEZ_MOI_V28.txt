@@ -1,0 +1,38 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V28
+CONSOLIDATION OPÉRATIONNELLE ET VALIDATION RENFORCÉE
+PAQUET CLOUDFLARE PAGES — DIRECT UPLOAD
+
+CONTENU À LA RACINE CLOUDFLARE PAGES
+- index.html
+- _worker.js
+- _headers
+- schema.sql
+
+CONFIGURATION CLOUDFLARE REQUISE
+- Binding D1 : MELOVA_DB
+- Secret MELOVA_ADMIN_TOKEN (32 caractères minimum)
+- Secret MELOVA_RATE_LIMIT_SECRET (32 caractères minimum)
+
+AMÉLIORATION V28
+- /api/engines/status exige les cinq tables D1 et les deux secrets serveur.
+- /api/health vérifie les deux secrets obligatoires.
+- Les diagnostics exposent séparément l'état du secret administrateur et du secret anti-abus.
+- Les tests couvrent le secret administrateur absent et la configuration complète.
+- Les marqueurs actifs de l'interface, de l'orchestrateur et du Worker sont actualisés en V28.
+
+DÉPLOIEMENT
+Téléverser index.html, _worker.js, _headers et schema.sql à la racine Cloudflare Pages,
+en mode compatible avec _worker.js. Configurer le binding D1 et les deux secrets.
+
+BASE D1 EXISTANTE
+V28 ne modifie pas le schéma et n'ajoute aucune migration. Ne pas rejouer les migrations
+0001 à 0004 sur une base déjà migrée. Pour une base neuve, exécuter schema.sql une fois.
+
+VALIDATION
+Depuis le dossier du paquet : node tests/validate.mjs
+
+LIMITES
+- Adaptateur D1 simulé : pas une validation de la vraie D1 Cloudflare.
+- Aucun déploiement distant, test de charge ou essai matériel Android/ordinateur.
+- IA, audio, vidéo, paiement, SMS/GSM et fournisseurs cloud non raccordés par cette livraison.
+- La présence d'une interface ou d'une route ne prouve pas le fonctionnement d'un moteur.

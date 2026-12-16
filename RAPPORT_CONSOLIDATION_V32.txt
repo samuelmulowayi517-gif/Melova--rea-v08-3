@@ -1,0 +1,33 @@
+RAPPORT DE CONSOLIDATION — MELOVA V32
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V31_CONSOLIDATION_CONCURRENCE_SERVICES.zip.
+
+OBJECTIF
+Renforcer le contrôle de concurrence optimiste de MELOVA SERVICES en évitant qu'une même
+valeur de date, produite dans la même milliseconde, soit réutilisée comme jeton de version.
+
+CORRECTION V32
+- Le jeton updated_at de chaque modification commerciale combine l'horodatage ISO et un UUID.
+- Deux modifications distinctes ne peuvent donc pas partager le même jeton uniquement parce
+  qu'elles surviennent pendant la même milliseconde.
+- La comparaison attendue/actuelle et l'UPDATE conditionnel sur reference + updated_at sont conservés.
+- La création de l'entrée services_audit reste liée à la version exacte écrite dans le registre.
+- L'interface continue à traiter updatedAt comme un jeton opaque et le renvoie à la sauvegarde.
+
+VALIDATION
+- Tests automatisés Node : à exécuter avec node tests/validate.mjs.
+- Syntaxe du Worker, version API, routes, protections, contrôle de taille, validations et régressions : vérifiés par le script.
+- Migrations 0001 à 0005 et schema.sql : contrôle SQLite local effectué lors de l'audit V31.
+- Le test local utilise un adaptateur D1 simulé et ne remplace pas un essai réel de concurrence sur Cloudflare D1.
+
+DÉPLOIEMENT
+Aucun déploiement distant n'a été effectué.
+Conserver le binding D1 MELOVA_DB et les secrets MELOVA_ADMIN_TOKEN et MELOVA_RATE_LIMIT_SECRET.
+Pour une base D1 déjà migrée jusqu'à V31, aucune nouvelle migration SQL n'est requise pour cette correction.
+Téléverser index.html, _worker.js et _headers dans Cloudflare Pages.
+
+LIMITES
+Aucun accès au compte Cloudflare, aux secrets réels ou à la D1 de production.
+Aucun test de charge ni test matériel Android/ordinateur.
+Les intégrations IA/audio/vidéo/paiement/SMS/cloud restent hors périmètre.

@@ -1,0 +1,40 @@
+RAPPORT DE CONSOLIDATION — MELOVA V24
+
+SOURCE
+Archive V23 : MELOVA_ECOSYSTEME_INTEGRE_V23_CONSOLIDATION_GENERALE_SECURITE.zip
+
+OBJECTIF
+Renforcer la robustesse des requêtes API sans supprimer les acquis métiers, les routes, les tables ni les migrations V23.
+
+MODIFICATIONS
+- Identification du Worker et de l'orchestrateur en V24.
+- Route GET /api/version mise à jour en V24.
+- Lecture JSON en flux avec limite de taille contrôlée avant accumulation complète.
+- Liste explicite des méthodes autorisées pour les routes API connues ; réponses 405 avec Allow.
+- En-têtes de sécurité harmonisés sur toutes les réponses JSON, y compris 429 et 404.
+- Tests locaux étendus aux en-têtes, méthodes, OPTIONS et routes inconnues.
+
+CONSERVATION
+- Interface index.html et modules existants conservés.
+- Routes SERVICES et ÉCOUTE conservées.
+- Schéma D1 et migrations 0001 à 0004 conservés sans nouvelle migration.
+- Secrets absents de l'archive.
+
+VALIDATION
+- À exécuter : node tests/validate.mjs
+- Contrôle de syntaxe Worker et scripts inline.
+- Contrôle de l'unicité des identifiants HTML.
+- Vérification de /api/version, des en-têtes, des méthodes, de OPTIONS et de l'échec fermé sans D1.
+
+À FAIRE CÔTÉ CLOUDFLARE
+- Vérifier MELOVA_DB.
+- Vérifier MELOVA_ADMIN_TOKEN (32 caractères minimum).
+- Vérifier MELOVA_RATE_LIMIT_SECRET (32 caractères minimum).
+- Déployer les fichiers à la racine Pages.
+- Vérifier /api/version, /api/health et /api/engines/status.
+
+NON RÉALISÉ
+- Aucun déploiement distant.
+- Aucun test D1 distant, de charge, ni test physique sur appareil.
+- Aucun raccordement de fournisseur IA/audio/vidéo/paiement/SMS/cloud.
+- La livraison améliore la robustesse API ; elle ne rend pas les intégrations tierces opérationnelles.

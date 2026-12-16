@@ -1,0 +1,47 @@
+RAPPORT DE CONSOLIDATION — MELOVA V34
+CONFIDENTIALITÉ DES SUIVIS PUBLICS, PROTECTION DU CONTENU ET FIABILITÉ
+
+SOURCE
+MELOVA_ECOSYSTEME_INTEGRE_V33_CONSOLIDATION_FIABILITE_COHERENCE.zip.
+
+OBJECTIF
+Poursuivre la consolidation V33 en réduisant les données exposées aux interfaces publiques
+de suivi, en limitant les consultations répétées et en ajoutant une politique CSP statique,
+sans supprimer les modules ou les mécanismes antérieurs.
+
+ÉVOLUTIONS LIVRÉES
+- Ajout d'une protection HMAC + compteur atomique D1 sur /api/services/track et /api/track.
+- Limite configurée : 30 consultations par minute et par IP pour chaque route de suivi.
+- Réduction des données du suivi SERVICES : retrait de la catégorie commerciale.
+- Réduction des données du suivi ÉCOUTE : retrait du sujet et du service responsable.
+- Conservation des informations nécessaires : référence, statut et horodatages.
+- Ajout d'une Content-Security-Policy pour les ressources statiques dans _headers.
+- Alignement de l'endpoint /api/version, du Worker et des métadonnées globales en V34.
+- Conservation des migrations 0001 à 0005 ; aucune migration nouvelle.
+- Conservation des protections V33 et antérieures : identifiants de requête, en-têtes API,
+  contrôle d'origine, consentement, limitation des soumissions, authentification admin,
+  journal d'audit et concurrence optimiste.
+
+VALIDATION LOCALE
+Commande : node tests/validate.mjs
+Résultat : code de sortie 0.
+- 29 scripts JavaScript intégrés analysés.
+- 713 identifiants HTML contrôlés, tous uniques.
+- Syntaxe Worker validée.
+- Endpoint de version V34 validé.
+- Contrôles API et en-têtes uniformes validés.
+- Limites de corps, JSON invalide, authentification et origines contrôlés.
+- Parcours SERVICES et concurrence testés avec adaptateur D1 simulé.
+- Présence de la protection des suivis publics et réduction des champs exposés contrôlées.
+- Présence de la CSP statique et désactivation des objets/plugins contrôlées.
+
+DÉPLOIEMENT
+Aucun déploiement distant n'a été effectué. Aucune base D1 réelle n'a été modifiée.
+Sauvegarder D1, vérifier les secrets et tester sur préproduction avant promotion.
+
+LIMITES
+Les tests D1 reposent sur un adaptateur simulé et ne prouvent pas le comportement réel sous
+charge ou concurrence Cloudflare. Aucun test de charge, audit d'intrusion, test matériel
+Android/ordinateur ou validation de services tiers n'a été réalisé. La CSP autorise encore
+les scripts/styles inline et les ressources HTTPS pour préserver la compatibilité de l'app ;
+elle doit être resserrée après inventaire des domaines externes effectivement requis.

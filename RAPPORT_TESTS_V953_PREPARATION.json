@@ -1,0 +1,16 @@
+{
+  "release": "V953-PREPARE",
+  "base": "MELOVA PROGRESSION 30 V952",
+  "changes": [
+    "POST /api/audio/separate",
+    "FAL_KEY server-side binding",
+    "Demucs htdemucs_6s stems UI"
+  ],
+  "automated_remote_tests": false,
+  "deployment_performed": false,
+  "secret_embedded": false,
+  "limits": {
+    "max_upload_bytes": 8388608
+  },
+  "status": "PREPARATION_NON_DEPLOYEE"
+}

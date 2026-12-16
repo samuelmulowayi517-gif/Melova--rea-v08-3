@@ -1,0 +1,47 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V33
+
+OBJECTIF
+Consolider la fiabilité et la cohérence technique de l'écosystème à partir de V32,
+sans supprimer les mécanismes antérieurs de concurrence, de contrôle d'accès et d'audit.
+
+ÉVOLUTIONS V33
+1. Chaque réponse API reçoit un identifiant de corrélation X-Request-ID généré côté serveur.
+2. Les réponses API JSON, erreurs, méthodes refusées et OPTIONS utilisent désormais
+   un socle uniforme d'en-têtes de sécurité et de non-cache.
+3. Ajout des en-têtes HSTS, Cross-Origin-Resource-Policy, Cross-Origin-Opener-Policy
+   et X-Permitted-Cross-Domain-Policies sur les réponses API.
+4. L'identifiant de corrélation ne reprend aucune valeur fournie par le client.
+5. L'interface et le point /api/version annoncent V33.
+6. Les mécanismes antérieurs V31/V32 restent conservés : contrôle optimiste,
+   jeton UUID, audit, limitation publique, validation des corps et autorisations.
+
+CONFIGURATION REQUISE
+- Cloudflare Pages en mode Worker avancé.
+- Binding D1 : MELOVA_DB.
+- Secret MELOVA_ADMIN_TOKEN : 32 caractères minimum.
+- Secret MELOVA_RATE_LIMIT_SECRET : 32 caractères minimum.
+
+MIGRATIONS
+Aucune nouvelle migration n'est ajoutée en V33. Une base déjà migrée jusqu'à 0005
+reste compatible. Vérifier l'état des migrations avant tout déploiement et sauvegarder D1.
+
+VALIDATION
+Exécuter : node tests/validate.mjs
+Le test contrôle notamment la syntaxe du Worker, les scripts intégrés, l'unicité des
+identifiants HTML, les routes, les en-têtes API, l'authentification, les limites de corps,
+les soumissions publiques, les jetons de concurrence et les contrôles d'audit simulés.
+
+DÉPLOIEMENT
+1. Sauvegarder la base D1 et conserver le paquet précédent V32.
+2. Vérifier les bindings et secrets dans les paramètres Cloudflare Pages.
+3. Téléverser index.html, _worker.js et _headers à la racine du projet.
+4. Conserver schema.sql et migrations/ comme références de schéma.
+5. Déployer d'abord sur un environnement de préproduction.
+6. Tester /api/version, /api/health, /api/engines/status et les parcours autorisés.
+7. Promouvoir en production seulement après validation D1 et tests fonctionnels.
+
+LIMITES ET PRÉCAUTIONS
+Les tests locaux n'établissent pas la sécurité absolue et ne remplacent pas un audit externe.
+Les tests API utilisent un D1 simulé ; aucune écriture n'a été faite dans la base Cloudflare.
+Aucun déploiement distant n'a été effectué. Les intégrations IA/audio/vidéo/paiement/SMS/cloud
+ne sont pas activées par cette livraison.

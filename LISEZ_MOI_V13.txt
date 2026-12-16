@@ -1,0 +1,46 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V13 — PROGRESSION 4 CORRIGÉE
+PAQUET CLOUDFLARE PAGES — DÉPLOIEMENT DIRECT
+
+BASE DE TRAVAIL
+Paquet V12 fourni pour l’audit de MELOVA PROGRESSION 4.
+
+CORRECTIONS V13
+- Mise à jour des libellés de version vers V13 dans l’interface, le bus ENGINE HUB et le Worker.
+- Correction des textes MELOVA SERVICES : le formulaire utilise POST /api/services/requests et le suivi utilise GET /api/services/track.
+- Correction des textes MELOVA ÉCOUTE : les demandes peuvent être transmises au registre central via POST /api/events ; le mode local reste le repli si le serveur ou D1 est indisponible.
+- Actualisation des mentions historiques V08/V11 qui donnaient une information contradictoire sur les fonctions serveur.
+- Conservation du diagnostic séparé /api/engines/status et /api/health.
+- Conservation du moteur Vitesse d’origine : playbackRate en préécoute et OfflineAudioContext pour le rendu WAV.
+- Conservation du Micro-Repair sur les pistes concernées et du bus événementiel local.
+- Aucune déclaration artificielle d’activation des moteurs IA de séparation, de génération instrumentale, vidéo, SMS/GSM ou sauvegarde cloud.
+
+CONTRÔLES STATIQUES EFFECTUÉS
+- Archive ZIP contrôlée.
+- Scripts JavaScript intégrés vérifiés individuellement avec node --check.
+- Worker vérifié avec node --check.
+- Aucun identifiant HTML dupliqué détecté.
+- Endpoints SERVICES, ÉCOUTE, suivi et diagnostic vérifiés dans le code.
+- Contrôle statique du moteur Vitesse et de l’export WAV.
+
+LIMITES ET TESTS RESTANT À FAIRE
+- Les endpoints réels dépendent du déploiement Cloudflare et du binding D1 MELOVA_DB.
+- Exécuter schema.sql dans la base D1 liée sous MELOVA_DB.
+- Définir MELOVA_ADMIN_TOKEN comme secret Cloudflare, jamais dans le code public.
+- Tester sur le domaine déployé : /api/engines/status et /api/health.
+- Tester l’envoi d’une demande SERVICES et vérifier sa référence MS-… puis son suivi.
+- Tester l’envoi MELOVA ÉCOUTE et l’administration avec le jeton secret.
+- Tester Vitesse avec un vrai fichier audio dans Chrome Android et sur ordinateur.
+- Les moteurs distants IA, séparation audio, génération instrumentale/vidéo, SMS/GSM et sauvegarde cloud restent à raccorder.
+
+DÉPLOIEMENT
+1. Dans Cloudflare D1, exécuter schema.sql (si les tables ne sont pas déjà créées).
+2. Téléverser tous les fichiers et dossiers du ZIP en mode Pages Direct Upload.
+3. Garder index.html, _worker.js, _headers et schema.sql à la racine.
+4. Lier la base D1 avec le binding MELOVA_DB.
+5. Définir le secret MELOVA_ADMIN_TOKEN (jeton privé aléatoire d’au moins 32 octets).
+6. Redéployer.
+7. Vérifier /api/engines/status et /api/health.
+8. Tester SERVICES, ÉCOUTE et Vitesse avec des données réelles non sensibles.
+
+IMPORTANT
+Les contrôles statiques ne prouvent pas le fonctionnement en production. Un endpoint présent ne signifie pas que D1, les secrets ou les moteurs externes sont configurés.

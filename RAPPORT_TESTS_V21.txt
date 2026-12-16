@@ -1,0 +1,13 @@
+RAPPORT DE TESTS LOCAUX — MELOVA V21
+
+Résultats :
+- Syntaxe Worker (_worker.js) : OK (node --check).
+- Scripts JavaScript intégrés à index.html : 29 blocs vérifiés, OK.
+- Identifiants HTML : 713 identifiants, aucun doublon.
+- Schéma SQL : les cinq tables attendues sont créées sur base SQLite neuve.
+- Migration 0001 + 0002 + 0003 : exécution séquentielle OK.
+- UPSERT du compteur anti-abus : compte 1 à 7 dans la même fenêtre, puis remise à 1 à la fenêtre suivante : OK.
+- Vérifications de présence des contrôles de sécurité V21 : OK.
+
+Portée : tests locaux de syntaxe et de logique SQL. Ils ne remplacent pas les essais
+Cloudflare Pages/D1 en production, ni les essais réels Android/ordinateur.

@@ -1,0 +1,36 @@
+RAPPORT DE CONSOLIDATION — MELOVA V22
+
+BASE
+Archive source : MELOVA_ECOSYSTEME_INTEGRE_V21_CONSOLIDATION_SECURITE.zip
+Interface index.html conservée sans modification fonctionnelle.
+Worker V21 renforcé en V22.
+
+MODIFICATIONS
+- Empreinte IP : SHA-256 non clé remplacé par HMAC-SHA-256.
+- Secret dédié MELOVA_RATE_LIMIT_SECRET, requis (minimum 32 caractères).
+- Échec fermé HTTP 503 si secret absent ou cryptographie indisponible.
+- Clé de quota versionnée par route + HMAC.
+- Purge opportuniste à 1 % des dépôts contrôlés, pour les compteurs âgés de plus de 48 h.
+- Purge non bloquante ; index updated_at conservé et migration 0004 idempotente.
+- Diagnostics de santé enrichis pour distinguer schéma D1 et configuration du secret.
+- Identifiants de service mis à jour vers V22.
+
+CONSERVATION
+- index.html conservé octet pour octet.
+- Routes publiques et administratives existantes conservées.
+- Limites : SERVICES 6/minute ; ÉCOUTE 8/minute.
+- D1 et binding MELOVA_DB conservés.
+
+À CONFIGURER AVANT DÉPLOIEMENT
+1. Ajouter MELOVA_RATE_LIMIT_SECRET dans les secrets Cloudflare (32 caractères minimum).
+2. Conserver MELOVA_ADMIN_TOKEN et MELOVA_DB.
+3. Exécuter une fois migrations/0004_rate_limit_maintenance.sql sur la base V21.
+4. Déployer les fichiers et contrôler /api/health + /api/engines/status.
+
+NON RÉALISÉ
+- Aucun déploiement Cloudflare.
+- Aucun accès au compte Cloudflare.
+- Aucune connexion nouvelle aux fournisseurs IA, vidéo, paiement, SMS ou cloud.
+- Aucun test physique Android/ordinateur ni test de charge en production.
+
+Les tests locaux sont consignés dans RAPPORT_TESTS_V22.txt.

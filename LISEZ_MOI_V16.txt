@@ -1,0 +1,44 @@
+MELOVA — ÉCOSYSTÈME INTÉGRÉ V16 — PROGRESSION 8
+INTÉGRATION, DIAGNOSTIC ET CONSOLIDATION SÉCURITÉ
+PAQUET CLOUDFLARE PAGES — DÉPLOIEMENT DIRECT
+
+BASE DE TRAVAIL
+Archive V15 fournie par l’utilisateur : MELOVA_ECOSYSTEME_INTEGRE_V15_CONSOLIDATION_SECURITE.zip.
+
+TRAVAUX V16
+- Conservation de l’interface et des modules de V15.
+- Harmonisation des libellés visibles et des identifiants de diagnostic vers V16.
+- Harmonisation du nom de service renvoyé par le Worker vers MELOVA_ENGINE_HUB_V16 et MELOVA_ECOUTE_V16.
+- Le diagnostic signale désormais le secret administrateur comme configuré uniquement s’il existe et comporte au moins 32 caractères.
+- Conservation du durcissement V15 : comparaison SHA-256 du jeton, lots D1 pour les opérations ÉCOUTE/audit, taille JSON en octets UTF-8, gestion générique des erreurs et en-têtes de défense en profondeur.
+- Conservation du schéma D1 sans migration destructive.
+
+CONTRÔLES EFFECTUÉS SUR LE PAQUET
+- Vérification syntaxique du Worker avec node --check.
+- Vérification syntaxique de chacun des 29 blocs JavaScript intégrés.
+- Contrôle des identifiants HTML : aucun doublon détecté.
+- Vérification de la présence des fichiers essentiels dans l’archive ZIP finale.
+
+LIMITES — CE QUI N’EST PAS CERTIFIÉ
+- Ces contrôles sont statiques et ne prouvent pas le fonctionnement réel sur Cloudflare.
+- Le binding D1 MELOVA_DB doit être associé au projet et schema.sql exécuté.
+- MELOVA_ADMIN_TOKEN doit être défini comme secret Cloudflare d’au moins 32 caractères aléatoires. Ne jamais le placer dans index.html ni le partager dans une conversation.
+- Les routes /api/rea/* restent dépendantes d’un backend MELOVA RÉA distinct et ne sont pas implémentées par ce Worker.
+- Les moteurs IA externes, séparation audio, génération instrumentale/vidéo, SMS/GSM, paiement, sauvegarde cloud et pipelines design/digital ne sont pas activés par ce paquet.
+- La limitation de débit, l’anti-spam avancé et la supervision opérationnelle nécessitent une configuration complémentaire côté Cloudflare (WAF/Rate Limiting/Turnstile selon le besoin).
+- Aucune CSP restrictive n’a été ajoutée : les scripts intégrés et connexions externes doivent d’abord être inventoriés pour éviter de casser l’application.
+
+DÉPLOIEMENT CLOUDFLARE PAGES
+1. Conserver ou associer la base D1 au projet avec le binding exact MELOVA_DB.
+2. Exécuter schema.sql si les trois tables ne sont pas déjà présentes.
+3. Téléverser le contenu de l’archive en Direct Upload, avec index.html, _worker.js, _headers et schema.sql à la racine.
+4. Définir MELOVA_ADMIN_TOKEN comme secret Cloudflare (minimum 32 caractères aléatoires).
+5. Redéployer le projet.
+6. Vérifier /api/engines/status puis /api/health.
+7. Tester une demande SERVICES, puis son suivi avec sa référence MS-… .
+8. Tester une demande ÉCOUTE, son suivi, puis l’administration avec le jeton privé.
+9. Tester Vitesse et export WAV avec un fichier audio non sensible sur Chrome Android et ordinateur.
+10. Tester séparément chaque route /api/rea/* uniquement après raccordement du backend RÉA dédié.
+
+IMPORTANT
+V16 est une consolidation de paquet et un alignement de diagnostic. Elle ne constitue pas une certification de production ni l’activation des moteurs externes. Les tests Cloudflare réels avec D1, secret administrateur et téléphone restent indispensables.
